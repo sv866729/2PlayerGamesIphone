@@ -27,6 +27,14 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Sea Battle | 2 | Hide your ships, then hunt theirs. |
 | Hangman | 2 | Share a hidden word and take turns guessing. |
 | Dominoes | 2 | Match the ends of the line. Hands stay secret. |
+| Reaction Duel | 2 | Wait for green, then tap first. First to 5. |
+| Sumo Push | 2 | Shove them out of a shrinking ring. First to 3. |
+| Penalty Shootout | 2 | Flick to shoot, slide to save. Five kicks each. |
+| Tap Sprint | 2 | Tap left, right, left, right to run. |
+| Pocket Pool | 2 | Pot your color, then the black. |
+| Bowling | 2 | Five frames each, with strikes and spares. |
+| Darts | 2 | Count down from 201 to exactly zero. |
+| Archery | 2 | A moving target and a changing wind. Six arrows each. |
 | Snake | 1 | Swipe anywhere to turn. |
 | 2048 | 1 | Swipe to slide and merge tiles. |
 | Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
@@ -52,6 +60,7 @@ js/games.js             the list of games
 js/comic.js             the comic-book drawing kit for canvas games
 js/cards.js             playing cards for the solitaire games
 js/solitaire.js         the card table: dragging, undo, clock and win
+js/discs.js             sliding, colliding discs
 js/touch.js             two-finger, tap and swipe input
 js/sound.js, store.js   sound effects, saved data
 fonts/                  Bangers lettering (SIL Open Font License)

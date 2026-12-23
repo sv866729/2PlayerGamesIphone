@@ -62,3 +62,29 @@ export function onSwipe(canvas, signal, swipe, { repeat = false } = {}) {
   }
   addEventListener('keydown', (e) => KEYS[e.key] && swipe(KEYS[e.key]), { signal });
 }
+
+/**
+ * Pull back and let go, like a slingshot. Returns an object whose `aim` is
+ * { angle, power 0-1 } while a finger is pulling, or null.
+ */
+export function onPull(canvas, signal, { ready, shoot, full = 120 }) {
+  let finger = null;
+  const state = { aim: null };
+  const drop = () => { finger = state.aim = null; };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!finger && ready()) finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }, { signal });
+  canvas.addEventListener('pointermove', (e) => {
+    if (finger?.id !== e.pointerId) return;
+    const dx = finger.x - e.clientX, dy = finger.y - e.clientY, far = Math.hypot(dx, dy);
+    state.aim = far < 10 ? null : { angle: Math.atan2(dy, dx), power: Math.min(far / full, 1) };
+  }, { signal });
+  canvas.addEventListener('pointerup', (e) => {
+    if (finger?.id !== e.pointerId) return;
+    const { aim } = state;
+    drop();
+    if (aim) shoot(aim);
+  }, { signal });
+  canvas.addEventListener('pointercancel', (e) => { if (finger?.id === e.pointerId) drop(); }, { signal });
+  return state;
+}

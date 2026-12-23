@@ -180,6 +180,78 @@ export const games = [
     art: `<rect x="10" y="26" width="38" height="66" rx="6" fill="#fff"/><path class="l" stroke="#111" d="M14 59H44"/><circle cx="20" cy="36" r="5" fill="#111" style="stroke-width:0"/><circle cx="38" cy="49" r="5" fill="#111" style="stroke-width:0"/><circle cx="29" cy="75" r="5" fill="#111" style="stroke-width:0"/><rect x="54" y="8" width="38" height="66" rx="6" fill="#ffe600"/><path class="l" stroke="#111" d="M58 41H88"/><circle cx="64" cy="18" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="18" r="5" fill="#111" style="stroke-width:0"/><circle cx="64" cy="31" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="31" r="5" fill="#111" style="stroke-width:0"/><circle cx="64" cy="51" r="5" fill="#111" style="stroke-width:0"/><circle cx="73" cy="57" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="64" r="5" fill="#111" style="stroke-width:0"/>`,
   },
   {
+    id: 'reaction-duel', name: 'Reaction Duel', players: 2, color: '#ff8a5c',
+    help: [
+      "Be the first to tap when the screen turns green. First to 5 points wins.",
+      "Tap anywhere in your half.",
+      "Tap too early and the other player gets the point. Watch out for fakes!",
+    ],
+    art: `<path fill="#ffe600" d="M58 4L18 56H44L36 96L82 40H54Z"/>`,
+  },
+  {
+    id: 'sumo-push', name: 'Sumo Push', players: 2, color: '#24a8ff',
+    help: [
+      "Push the other wrestler out of the ring. First to 3 wins.",
+      "Hold and drag in your half to move. Drag further to push harder.",
+      "The ring shrinks as time goes on, so stay near the middle.",
+    ],
+    art: `<circle cx="50" cy="50" r="44" fill="#ffd598"/><circle cx="50" cy="69" r="19" fill="#ff3b57"/><circle cx="50" cy="31" r="19" fill="#ffe600"/><circle cx="50" cy="86" r="5" fill="#111"/><circle cx="50" cy="14" r="5" fill="#111"/>`,
+  },
+  {
+    id: 'penalty-shootout', name: 'Penalty Shootout', players: 2, color: '#9df08b',
+    help: [
+      "Score more penalties. Five kicks each, then sudden death.",
+      "Shooting: flick the ball toward the goal. Saving: drag to slide your gloves.",
+      "You swap after every kick.",
+    ],
+    art: `<rect x="8" y="12" width="84" height="46" fill="#fff"/><path class="l" stroke="#111" style="stroke-width:2" d="M22 12V58M36 12V58M50 12V58M64 12V58M78 12V58M8 28H92M8 43H92"/><circle cx="50" cy="78" r="16" fill="#fff"/><circle cx="50" cy="78" r="4" fill="#111"/>`,
+  },
+  {
+    id: 'tap-sprint', name: 'Tap Sprint', players: 2, color: '#ffb35c',
+    help: [
+      "Win the race. First to win 2 races takes the match.",
+      "Wait for the start, then tap Left and Right in turn, as fast as you can.",
+      "The same foot twice makes you stumble.",
+    ],
+    art: `<circle cx="62" cy="18" r="12" fill="#ff3b57"/><path class="l" stroke="#111" d="M56 34L46 60L66 70L60 92M46 60L32 74L14 72M54 40L34 40L28 54M56 38L72 50L86 42"/>`,
+  },
+  {
+    id: 'pocket-pool', name: 'Pocket Pool', players: 2, turns: true, color: '#9df08b',
+    help: [
+      "Pot all the balls in your color, then the black. Potting the black early loses.",
+      "Pull back from where you want to shoot, then let go. Pull further for more power.",
+      "Pot your own to go again. Hitting the wrong ball first, or potting the white, gives them 2 shots.",
+    ],
+    art: `<rect x="4" y="4" width="92" height="92" fill="#3fc06a"/><circle cx="8" cy="8" r="15" fill="#111"/><circle cx="44" cy="42" r="14" fill="#ff3b57"/><circle cx="74" cy="42" r="14" fill="#ffe600"/><circle cx="59" cy="70" r="14" fill="#111"/>`,
+  },
+  {
+    id: 'bowling', name: 'Bowling', players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Knock down the most pins over five frames.",
+      "Slide to line up the ball, then flick forward to bowl.",
+      "You get two balls a frame. All ten down earns a bonus from your next rolls.",
+    ],
+    art: `<path fill="#fff" d="M62 4C72 4 74 16 70 26C67 36 80 50 78 70C77 84 72 94 62 94C52 94 47 84 46 70C44 50 57 36 54 26C50 16 52 4 62 4Z"/><path class="l" stroke="#ff3b57" d="M55 30H69"/><circle cx="28" cy="72" r="21" fill="#ff3b57"/><circle cx="24" cy="63" r="2" fill="#111"/><circle cx="33" cy="63" r="2" fill="#111"/>`,
+  },
+  {
+    id: 'darts', name: 'Darts', players: 2, turns: true, color: '#c9a7ff',
+    help: [
+      "Count down from 201 to exactly zero before they do.",
+      "Hold to bring up the sight, drag to aim, and let go to throw. You get three darts a turn.",
+      "The outer ring doubles and the inner ring triples. Go below zero and that turn doesn't count.",
+    ],
+    art: `<circle cx="48" cy="52" r="42" fill="#fff"/><circle cx="48" cy="52" r="28" fill="#ff3b57"/><circle cx="48" cy="52" r="15" fill="#9df08b"/><circle cx="48" cy="52" r="4" fill="#111"/><path class="l" stroke="#111" d="M48 52L82 18"/><path fill="#ffe600" d="M76 24V8L90 2V10L98 10L92 24Z"/>`,
+  },
+  {
+    id: 'archery', name: 'Archery', players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Score the most with six arrows.",
+      "Hold to bring up the sight, drag to aim, and let go to shoot.",
+      "The arrow takes a moment to land, so aim ahead of the target. The wind carries it the way the arrow points.",
+    ],
+    art: `<circle cx="50" cy="50" r="44" fill="#fff"/><circle cx="50" cy="50" r="33" fill="#24a8ff"/><circle cx="50" cy="50" r="22" fill="#ff3b57"/><circle cx="50" cy="50" r="10" fill="#ffe600"/><path class="l" stroke="#111" d="M50 50L94 94M80 94H94V80"/>`,
+  },
+  {
     id: 'snake', name: 'Snake', players: 1, color: '#c9a7ff',
     help: [
       "Eat the red dots to grow and score.",
