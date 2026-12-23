@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>2 Player Games</title>
 <meta name="description" content="Classic games for two people on one iPhone, plus a few to play alone.">
-<meta name="theme-color" content="#123f36">
+<meta name="theme-color" content="#ffe600">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,13 +14,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/bangers.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <main id="home">
   <header>
     <h1>2 Player Games</h1>
-    <button id="home-sound" class="round" type="button"></button>
+    <button id="home-sound" class="square" type="button"></button>
   </header>
   <p id="notice" role="status" hidden></p>
   <div id="sections"></div>
@@ -28,11 +29,11 @@
 
 <section id="play" hidden>
   <div id="bar">
-    <span>Score <b id="score">0</b></span>
+    <span><i id="score-label">Score</i> <b id="score">0</b></span>
     <span>Best <b id="best">0</b></span>
   </div>
   <div id="stage"></div>
-  <button id="pause" class="round" type="button" aria-label="Pause">
+  <button id="pause" class="square" type="button" aria-label="Pause">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
   </button>
   <div id="overlay" role="dialog" aria-modal="true" hidden></div>

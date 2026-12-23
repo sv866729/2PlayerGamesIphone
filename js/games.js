@@ -1,26 +1,44 @@
 // The game list. To add a game: create games/<id>.js and add an entry here.
-// players: 2 = head to head on one phone, 1 = single player.
-// art: the inside of a 320x172 SVG. Keep the bottom-left clear for the name.
+//   players  2 = two people on one phone, 1 = single player
+//   turns    true for turn-based games: moves the pause button off the board
+//   timed    true when the score is a time in seconds and lower is better
+//   color    tile background
+//   art      the inside of a 100x100 SVG; shapes get an ink outline from the CSS
+const X = (x, y, s = 9) => `<path class="l" stroke="#ff3b57" stroke-width="8" d="M${x - s} ${y - s}l${2 * s} ${2 * s}M${x + s} ${y - s}l${-2 * s} ${2 * s}"/>`;
+
 export const games = [
   {
-    id: 'air-hockey',
-    name: 'Air Hockey',
-    players: 2,
-    art: `<rect width="320" height="172" fill="#2b8be6"/>
-      <path d="M190 0H320V172H140Z" fill="#f4503f"/>
-      <path d="M190 0L140 172" stroke="#fff" stroke-width="5"/>
-      <circle cx="88" cy="58" r="33" fill="#14599c"/><circle cx="88" cy="58" r="14" fill="#7fc0ff"/>
-      <circle cx="254" cy="106" r="33" fill="#a92a1d"/><circle cx="254" cy="106" r="14" fill="#ffa79d"/>
-      <circle cx="174" cy="66" r="18" fill="#12201d"/>`,
+    id: 'air-hockey', name: 'Air Hockey', players: 2, color: '#8ee3ff',
+    art: '<circle cx="32" cy="34" r="24" fill="#ff3b57"/><circle cx="32" cy="34" r="9" fill="#fff"/><circle cx="70" cy="73" r="20" fill="#ffe600"/><circle cx="70" cy="73" r="7" fill="#fff"/><circle cx="76" cy="28" r="9" fill="#111"/>',
   },
   {
-    id: 'snake',
-    name: 'Snake',
-    players: 1,
-    art: `<rect width="320" height="172" fill="#7a4fc9"/>
-      <path d="M-10 48H106V96H190V40H242" fill="none" stroke="#c6f04d" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="240" cy="34" r="3.5" fill="#26123f"/><circle cx="240" cy="46" r="3.5" fill="#26123f"/>
-      <circle cx="286" cy="40" r="13" fill="#ff6b5b"/>`,
+    id: 'four-in-a-row', name: 'Four in a Row', players: 2, turns: true, color: '#ff9ec4',
+    art: `<rect x="4" y="4" width="92" height="92" fill="#24a8ff"/>${['..y.', '.ry.', 'yrry', 'ryyr'].map((row, y) => [...row].map((c, x) => `<circle cx="${17 + x * 22}" cy="${17 + y * 22}" r="8.5" fill="${{ r: '#ff3b57', y: '#ffe600', '.': '#fff' }[c]}"/>`).join('')).join('')}`,
+  },
+  {
+    id: 'tic-tac-toe', name: 'Tic-Tac-Toe', players: 2, turns: true, color: '#ffffff',
+    art: `<path class="l" stroke="#111" d="M36 6V94M64 6V94M6 36H94M6 64H94"/>${X(20, 20)}${X(50, 50)}<circle cx="80" cy="20" r="11" fill="#ffe600"/><circle cx="20" cy="80" r="11" fill="#ffe600"/>`,
+  },
+  {
+    id: 'paddle-duel', name: 'Paddle Duel', players: 2, color: '#9df08b',
+    art: '<rect x="16" y="8" width="46" height="15" fill="#ffe600"/><rect x="38" y="77" width="46" height="15" fill="#ff3b57"/><circle cx="56" cy="50" r="10" fill="#fff"/>',
+  },
+  {
+    id: 'dots-and-boxes', name: 'Dots and Boxes', players: 2, turns: true, color: '#ffb35c',
+    art: '<rect x="14" y="14" width="36" height="36" fill="#ff3b57"/><rect x="50" y="50" width="36" height="36" fill="#ffe600"/><path class="l" stroke="#111" d="M50 14H86M14 50V86"/><g fill="#111"><circle cx="14" cy="14" r="6"/><circle cx="50" cy="14" r="6"/><circle cx="86" cy="14" r="6"/><circle cx="14" cy="50" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="86" cy="50" r="6"/><circle cx="14" cy="86" r="6"/><circle cx="50" cy="86" r="6"/><circle cx="86" cy="86" r="6"/></g>',
+  },
+  {
+    id: 'snake', name: 'Snake', players: 1, color: '#c9a7ff',
+    art: '<path class="l" stroke="#111" stroke-width="25" d="M16 80H56V50H28V22H60"/><path class="l" stroke="#9df08b" stroke-width="17" d="M16 80H56V50H28V22H60"/><circle cx="60" cy="18" r="1.5"/><circle cx="60" cy="26" r="1.5"/><circle cx="87" cy="22" r="8" fill="#ff3b57"/>',
+  },
+  {
+    id: '2048', name: '2048', players: 1, color: '#ffb35c',
+    art: [[6, 6, '2', '#ff3b57'], [52, 6, '0', '#fff'], [6, 52, '4', '#ffe600'], [52, 52, '8', '#24a8ff']]
+      .map(([x, y, n, fill]) => `<rect x="${x}" y="${y}" width="42" height="42" fill="${fill}"/><text x="${x + 21}" y="${y + 32}">${n}</text>`).join(''),
+  },
+  {
+    id: 'mine-finder', name: 'Mine Finder', players: 1, timed: true, color: '#8ee3ff',
+    art: '<path class="l" stroke="#111" d="M50 14V88M13 51H87M24 25L76 77M76 25L24 77"/><circle cx="50" cy="51" r="25" fill="#ff3b57"/><circle cx="42" cy="43" r="6" fill="#fff"/>',
   },
 ];
 

@@ -4,6 +4,7 @@ const CACHE = '2pgames';
 const SHELL = [
   './', 'manifest.webmanifest', 'css/app.css', 'icons/icon-180.png',
   'js/app.js', 'js/games.js', 'js/store.js', 'js/sound.js',
+  'js/comic.js', 'js/touch.js', 'fonts/bangers.woff2',
 ];
 const PATIENCE = 2500; // ms to wait on a weak signal before using the saved copy
 

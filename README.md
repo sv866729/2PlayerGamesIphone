@@ -9,7 +9,15 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Game | Players | How it works |
 | --- | --- | --- |
 | Air Hockey | 2 | One player at each end of the phone, one finger each. First to 7. |
-| Snake | 1 | Swipe anywhere to turn. Best score is saved on the phone. |
+| Four in a Row | 2 | Slide to pick a column, let go to drop. |
+| Tic-Tac-Toe | 2 | First to win 3 rounds. |
+| Paddle Duel | 2 | Slide your paddle to return the ball. First to 7. |
+| Dots and Boxes | 2 | Tap to draw a line. Close a box to claim it and go again. |
+| Snake | 1 | Swipe anywhere to turn. |
+| 2048 | 1 | Swipe to slide and merge tiles. |
+| Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
+
+Best scores and times are saved on the phone.
 
 ## Publish
 
@@ -24,7 +32,10 @@ sw.js                   offline support
 css/app.css             all styling
 js/app.js               shell: home screen, game loop, pause, results
 js/games.js             the list of games
+js/comic.js             the comic-book drawing kit for canvas games
+js/touch.js             two-finger, tap and swipe input
 js/sound.js, store.js   sound effects, saved data
+fonts/                  Bangers lettering (SIL Open Font License)
 games/<id>.js           one file per game
 ```
 
@@ -34,7 +45,7 @@ games/<id>.js           one file per game
 2. Create `games/<id>.js`, which exports one function:
 
 ```js
-export default function create({ canvas, tone, signal, setScore, finish }) {
+export default function create({ canvas, tone, signal, first, setScore, finish }) {
   // Listen for touches on `canvas`; pass { signal } so listeners are removed on exit.
   return {
     resize(width, height) {}, // called before the first update and whenever the size changes
@@ -47,7 +58,11 @@ export default function create({ canvas, tone, signal, setScore, finish }) {
 - `tone(from, to, seconds, volume)` plays a sound.
 - `setScore(n)` updates the score bar (single player).
 - `finish({ score, title })` ends a single-player game; higher scores are better.
-- `finish({ winner, score: [a, b] })` ends a two-player game. Player 0 is at the bottom of the phone, player 1 at the top.
+- `finish({ winner, score: [a, b] })` ends a two-player game. Player 0 (red) is at the bottom of the phone, player 1 (yellow) at the top. Use `winner: null` for a draw. Without `score`, the result shows games won.
+- `first` is the player who starts; it alternates on each rematch.
+- `hold` in `finish` is how many milliseconds to show the final board before the result screen.
+- In `js/games.js`, `turns: true` moves the pause button off the board, and `timed: true` makes the score a time where lower is better. Pass `won: false` to `finish` for a failed timed run.
+- Draw with `js/comic.js` and read touches with `js/touch.js` so every game looks and feels the same. Give each game its own name and artwork.
 
 Pause, restart, results, best scores and sound on/off come from the shell.
 

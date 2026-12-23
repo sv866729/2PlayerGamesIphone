@@ -1,17 +1,18 @@
 // Snake. Swipe anywhere to turn; hitting a wall or yourself ends the run.
+import { INK, WHITE, RED, YELLOW, PURPLE, GREEN, halftone, disc, box, text, burst } from '../js/comic.js';
+import { onSwipe } from '../js/touch.js';
+
 // The board is the same size on every iPhone so best scores compare.
 const COLS = 15, ROWS = 21;
-const SWIPE = 16; // px a finger moves before it counts as a turn
-const DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 
 export default function create({ canvas, tone, signal, setScore, finish }) {
   let width = 0, height = 0, cell = 0, left = 0, top = 0;
   let snake = [[7, 10], [6, 10], [5, 10], [4, 10]]; // head first
   let lastTail = snake.at(-1);
-  let dir = DIRS.ArrowRight;
+  let dir = [1, 0];
   const turns = [];
   let food = [11, 10];
-  let score = 0, progress = 0, started = false, over = false;
+  let score = 0, progress = 0, started = false, over = false, crashed = false;
 
   /* ---------- Input ---------- */
   function turn(next) {
@@ -30,23 +31,7 @@ export default function create({ canvas, tone, signal, setScore, finish }) {
     if (!sameAxis && turns.length < 2) turns.push(next);
   }
 
-  let finger = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    finger = { id: e.pointerId, x: e.clientX, y: e.clientY };
-  }, { signal });
-  canvas.addEventListener('pointermove', (e) => {
-    if (finger?.id !== e.pointerId) return;
-    const dx = e.clientX - finger.x, dy = e.clientY - finger.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) return;
-    // Measure the next turn from here, so one long drag can steer many times.
-    finger.x = e.clientX;
-    finger.y = e.clientY;
-    turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
-  }, { signal });
-  for (const type of ['pointerup', 'pointercancel']) {
-    canvas.addEventListener(type, (e) => { if (finger?.id === e.pointerId) finger = null; }, { signal });
-  }
-  addEventListener('keydown', (e) => DIRS[e.key] && turn(DIRS[e.key]), { signal });
+  onSwipe(canvas, signal, turn, { repeat: true });
 
   /* ---------- Rules ---------- */
   const at = (list, [x, y]) => list.some((c) => c[0] === x && c[1] === y);
@@ -74,6 +59,7 @@ export default function create({ canvas, tone, signal, setScore, finish }) {
     if (outside || at(body, head)) {
       tone(300, 70, 0.4, 0.25, 'sawtooth');
       progress = 1;
+      crashed = true;
       end();
       return;
     }
@@ -110,36 +96,28 @@ export default function create({ canvas, tone, signal, setScore, finish }) {
     },
 
     draw(g) {
-      g.clearRect(0, 0, width, height);
-      g.fillStyle = '#7a4fc9';
-      g.beginPath();
-      g.roundRect(left - 4, top - 4, cell * COLS + 8, cell * ROWS + 8, 14);
-      g.fill();
-      g.fillStyle = '#7247c0';
+      halftone(g, width, height, YELLOW);
+      box(g, left - 5, top - 5, cell * COLS + 10, cell * ROWS + 10, PURPLE, { line: 5, shadow: 5 });
+      g.fillStyle = 'rgb(17 17 17 / .07)';
       for (let y = 0; y < ROWS; y++) {
         for (let x = y % 2; x < COLS; x += 2) g.fillRect(left + x * cell, top + y * cell, cell, cell);
       }
-
-      if (food) {
-        const [x, y] = px(food);
-        g.fillStyle = '#ff6b5b';
-        g.beginPath();
-        g.arc(x, y, cell * 0.36, 0, Math.PI * 2);
-        g.fill();
-      }
+      if (food) disc(g, ...px(food), cell * 0.44, RED, { line: 3 });
 
       // One thick line, with both ends sliding between squares.
       const t = started && !over ? progress : 1;
       const head = px(mix(snake[1], snake[0], t));
       const line = [head, ...snake.slice(1).map(px), px(mix(lastTail, snake.at(-1), t))];
-      g.strokeStyle = '#c6f04d';
-      g.lineWidth = cell * 0.74;
       g.lineCap = g.lineJoin = 'round';
-      g.beginPath();
-      line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-      g.stroke();
+      for (const [color, size] of [[INK, 0.94], [GREEN, 0.66]]) {
+        g.strokeStyle = color;
+        g.lineWidth = cell * size;
+        g.beginPath();
+        line.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+        g.stroke();
+      }
 
-      g.fillStyle = '#26123f';
+      g.fillStyle = INK;
       for (const side of [-1, 1]) {
         g.beginPath();
         g.arc(
@@ -150,12 +128,8 @@ export default function create({ canvas, tone, signal, setScore, finish }) {
         g.fill();
       }
 
-      if (!started) {
-        g.fillStyle = '#f3f8f4';
-        g.font = '800 24px ui-rounded, "SF Pro Rounded", system-ui, sans-serif';
-        g.textAlign = 'center';
-        g.fillText('Swipe to start', width / 2, top + cell * 7);
-      }
+      if (!started) text(g, 'Swipe to start', width / 2, top + cell * 6, 38, { fill: WHITE, outline: 8 });
+      if (crashed) burst(g, Math.max(100, Math.min(width - 100, head[0])), Math.max(80, head[1]), 85, 'BONK!');
     },
   };
 }

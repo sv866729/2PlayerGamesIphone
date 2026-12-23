@@ -1,4 +1,7 @@
 // Air Hockey. Player 0 (red) defends the bottom, player 1 (blue) the top.
+import { INK, WHITE, RED, SKY, PLAYERS, halftone, disc, text, burst } from '../js/comic.js';
+import { onTwoFingers } from '../js/touch.js';
+
 // The table is always 360 units wide; its length follows the screen.
 const W = 360;
 const MALLET = 30, PUCK = 18;
@@ -7,10 +10,6 @@ const WIN = 7;
 const STEP = 1 / 240;      // physics step: small enough that nothing tunnels
 const MAX_PUCK = 1150, MAX_MALLET = 2600; // units per second
 const GLIDE = 0.28;        // speed lost per second
-const COLORS = [
-  { base: '#f4503f', dark: '#a92a1d', light: '#ffa79d' },
-  { base: '#2b8be6', dark: '#14599c', light: '#7fc0ff' },
-];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -19,32 +18,19 @@ export default function create({ canvas, tone, signal, finish }) {
   let time = 0, carry = 0, serveAt = 0, lastKnock = 0, scorer = -1;
   const score = [0, 0];
   const puck = { x: W / 2, y: 0, vx: 0, vy: 0, live: true };
-  const mallets = [0, 1].map(() => ({ x: W / 2, y: 0, vx: 0, vy: 0, tx: W / 2, ty: 0, pointer: null }));
+  const mallets = [0, 1].map(() => ({ x: W / 2, y: 0, vx: 0, vy: 0, tx: W / 2, ty: 0 }));
 
-  /* ---------- Touch: each half belongs to one player ---------- */
-  function aim(m, e) {
-    const box = canvas.getBoundingClientRect();
-    m.tx = (e.clientX - box.left) / scale;
-    m.ty = (e.clientY - box.top) / scale;
-  }
-  canvas.addEventListener('pointerdown', (e) => {
-    const y = (e.clientY - canvas.getBoundingClientRect().top) / scale;
-    const m = mallets[y > H / 2 ? 0 : 1];
-    if (m.pointer !== null) return;
-    m.pointer = e.pointerId;
-    try { canvas.setPointerCapture(e.pointerId); } catch { /* finger already lifted */ }
-    aim(m, e);
-  }, { signal });
-  canvas.addEventListener('pointermove', (e) => {
-    const m = mallets.find((it) => it.pointer === e.pointerId);
-    if (m) aim(m, e);
-  }, { signal });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    canvas.addEventListener(type, (e) => {
-      const m = mallets.find((it) => it.pointer === e.pointerId);
-      if (m) { m.pointer = null; m.tx = m.x; m.ty = m.y; }
-    }, { signal });
-  }
+  onTwoFingers(canvas, signal, {
+    move(player, x, y) {
+      mallets[player].tx = x / scale;
+      mallets[player].ty = y / scale;
+    },
+    lift(player) {
+      const m = mallets[player];
+      m.tx = m.x;
+      m.ty = m.y;
+    },
+  });
 
   /* ---------- Physics ---------- */
   function keepInHalf(m, i) {
@@ -175,27 +161,6 @@ export default function create({ canvas, tone, signal, finish }) {
     else if (puck.y > H + PUCK) goal(1);
   }
 
-  /* ---------- Drawing ---------- */
-  function disc(g, x, y, r, fill) {
-    g.fillStyle = fill;
-    g.beginPath();
-    g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill();
-  }
-
-  function drawScore(g, player) {
-    g.save();
-    g.translate(W - 30, H / 2 + (player === 0 ? 34 : -34));
-    if (player === 1) g.rotate(Math.PI);
-    const pop = !puck.live && scorer === player ? 1.5 : 1;
-    g.font = `900 ${38 * pop}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillStyle = COLORS[player].base;
-    g.fillText(score[player], 0, 0);
-    g.restore();
-  }
-
   return {
     resize(w, h) {
       const old = H;
@@ -223,42 +188,34 @@ export default function create({ canvas, tone, signal, finish }) {
     draw(g) {
       g.save();
       g.scale(scale, scale);
-      g.fillStyle = '#eef5f8';
-      g.fillRect(0, 0, W, H);
+      halftone(g, W, H, SKY, 'rgb(36 168 255 / .45)');
 
-      // Goals, creases and halfway line
-      g.lineWidth = 4;
-      [[H, 0], [0, 1]].forEach(([y, player]) => {
-        g.strokeStyle = COLORS[player].light;
-        g.beginPath();
-        g.arc(W / 2, y, 92, 0, Math.PI * 2);
-        g.stroke();
-        g.fillStyle = COLORS[player].base;
-        g.fillRect(0, y ? H - 6 : 0, W, 6);
-        g.fillStyle = '#0b2b25';
-        g.fillRect(GOAL_L, y ? H - 8 : 0, GOAL_R - GOAL_L, 8);
-      });
-      g.strokeStyle = '#c3d5dd';
+      g.strokeStyle = INK;
+      g.lineWidth = 5;
       g.beginPath();
       g.moveTo(0, H / 2);
       g.lineTo(W, H / 2);
-      g.moveTo(W / 2 + 52, H / 2);
-      g.arc(W / 2, H / 2, 52, 0, Math.PI * 2);
+      for (const [y, r] of [[H / 2, 52], [0, 92], [H, 92]]) {
+        g.moveTo(W / 2 + r, y);
+        g.arc(W / 2, y, r, 0, Math.PI * 2);
+      }
       g.stroke();
-      drawScore(g, 0);
-      drawScore(g, 1);
+      g.fillStyle = INK;
+      g.fillRect(GOAL_L, 0, GOAL_R - GOAL_L, 10);
+      g.fillRect(GOAL_L, H - 10, GOAL_R - GOAL_L, 10);
+      score.forEach((n, i) => text(g, String(n), W - 36, H / 2 + (i ? -42 : 42), 58, {
+        fill: PLAYERS[i], outline: 9, turn: i ? Math.PI : 0,
+      }));
 
       if (puck.live) {
-        disc(g, puck.x, puck.y + 3, PUCK, 'rgb(11 43 37 / .18)');
-        disc(g, puck.x, puck.y, PUCK, '#12201d');
-        disc(g, puck.x, puck.y, PUCK - 6, '#2f4640');
+        disc(g, puck.x, puck.y, PUCK, INK);
+        disc(g, puck.x, puck.y, PUCK - 7, WHITE, { line: 0 });
       }
       mallets.forEach((m, i) => {
-        disc(g, m.x, m.y + 4, MALLET, 'rgb(11 43 37 / .18)');
-        disc(g, m.x, m.y, MALLET, COLORS[i].dark);
-        disc(g, m.x, m.y, MALLET - 5, COLORS[i].base);
-        disc(g, m.x, m.y, 12, COLORS[i].light);
+        disc(g, m.x, m.y, MALLET, PLAYERS[i], { line: 5, shadow: 5 });
+        disc(g, m.x, m.y, 13, WHITE);
       });
+      if (!puck.live) burst(g, W / 2, H * (scorer ? 0.28 : 0.72), 100, 'GOAL!', { fill: RED, turn: scorer ? Math.PI : 0 });
       g.restore();
     },
   };

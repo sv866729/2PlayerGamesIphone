@@ -12,14 +12,15 @@ const installed = navigator.standalone === true || matchMedia('(display-mode: st
 
 /* ---------- Home ---------- */
 function buildHome() {
-  for (const [players, title] of [[2, 'Two players'], [1, 'Single player']]) {
+  for (const [players, title] of [[2, 'Two players'], [1, 'Going solo!']]) {
     const section = document.createElement('section');
-    section.innerHTML = `<h2>${title}</h2><div class="grid"></div>`;
+    section.innerHTML = `<h2>${title}</h2><div class="grid p${players}"></div>`;
     for (const game of games.filter((g) => g.players === players)) {
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'tile';
-      tile.innerHTML = `<svg viewBox="0 0 320 172" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${game.art}</svg><span>${game.name}</span>`;
+      tile.style.backgroundColor = game.color;
+      tile.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${game.art}</svg><span>${game.name}</span>`;
       tile.addEventListener('click', () => open(game));
       section.lastElementChild.append(tile);
     }
@@ -44,15 +45,22 @@ function drawSoundButton() {
 /* ---------- Session: one run of one game ---------- */
 let session = null;
 let opening = false;
+let series = null; // wins and who goes first, across rematches
 
 async function open(game) {
   if (opening) return;
   opening = true;
   try {
-    const module = await import(`../${gameFile(game.id)}`);
+    const [module] = await Promise.all([
+      import(`../${gameFile(game.id)}`),
+      // Canvas text needs the font ready; play on in the fallback if it isn't.
+      document.fonts.load('20px Bangers').catch(() => {}),
+    ]);
     home.hidden = true;
     play.hidden = false;
-    play.className = game.players === 2 ? 'versus' : 'solo';
+    play.className = game.players === 1 ? 'solo' : game.turns ? 'versus turns' : 'versus';
+    $('score-label').textContent = game.timed ? 'Time' : 'Score';
+    series = { wins: [0, 0], first: 0 };
     start(game, module.default);
   } catch (error) {
     console.error(error);
@@ -79,15 +87,17 @@ function start(game, create) {
   }
   stage.replaceChildren(canvas);
 
-  const s = session = { game, create, abort, g, running: false, over: false, frame: 0, last: 0 };
+  const s = session = { game, create, abort, g, running: false, over: false, format: game.timed ? clock : String, frame: 0, last: 0 };
   setScore(0);
-  $('best').textContent = load(`best.${game.id}`, 0);
+  const best = load(`best.${game.id}`, null);
+  $('best').textContent = best === null ? '-' : s.format(best);
 
   s.run = create({
     canvas,
     g,
     tone,
     signal: abort.signal,
+    first: series.first,
     setScore,
     finish: (result) => session === s && finish(result),
   });
@@ -140,8 +150,10 @@ function resume() {
   s.frame = requestAnimationFrame(tick);
 }
 
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
 function setScore(value) {
-  $('score').textContent = value;
+  $('score').textContent = session.format(value);
 }
 
 /* ---------- Pause and result screens ---------- */
@@ -186,34 +198,48 @@ function finish(result) {
   halt();
   s.over = true;
   $('pause').hidden = true;
+  // The loop has stopped; draw once more so the final move is on screen.
+  queueMicrotask(() => session === s && s.run.draw(s.g));
 
   let parts;
   if (s.game.players === 2) {
+    const { winner } = result; // null for a draw
+    if (winner !== null) series.wins[winner]++;
+    series.first = 1 - series.first;
+    const [tally, label] = result.score ? [result.score, ''] : [series.wins, 'Games: '];
     // Each player gets the result the right way up at their own end.
     const side = (player) => {
       const el = document.createElement('div');
       el.className = player === 1 ? 'side far' : 'side';
       el.append(
-        text('h2', result.winner === player ? 'You win!' : 'You lose'),
-        text('p', `${result.score[player]} to ${result.score[1 - player]}`),
+        text('h2', winner === null ? 'Draw!' : winner === player ? 'You win!' : 'You lose'),
+        text('p', `${label}${tally[player]} to ${tally[1 - player]}`),
       );
       return el;
     };
     parts = [side(1), button('Rematch', restart, true), button('All games', goHome), side(0)];
   } else {
-    const best = load(`best.${s.game.id}`, 0);
-    const record = result.score > best;
-    if (record) save(`best.${s.game.id}`, result.score);
-    $('best').textContent = Math.max(best, result.score);
+    const { format } = s;
+    const best = load(`best.${s.game.id}`, null);
+    const counts = result.won !== false; // a failed timed run sets no best
+    const record = counts && (best === null || (s.game.timed ? result.score < best : result.score > best));
+    if (record) {
+      save(`best.${s.game.id}`, result.score);
+      $('best').textContent = format(result.score);
+    }
+    const scored = s.game.timed ? `Time ${format(result.score)}.` : `Score ${format(result.score)}.`;
+    const line = record ? `New best: ${format(result.score)}`
+      : [counts && scored, best !== null && `Best ${format(best)}.`].filter(Boolean).join(' ') || 'Try again!';
     parts = [
       text('h2', result.title ?? 'Game over'),
-      text('p', record ? `New best: ${result.score}` : `Score ${result.score}. Best ${best}.`),
+      text('p', line),
       button('Play again', restart, true),
       button('All games', goHome),
     ];
   }
   // A beat before the buttons appear, so a mid-game tap can't press one.
-  setTimeout(() => session === s && showOverlay(parts), 600);
+  // Turn-based games ask for longer, to show the winning move.
+  setTimeout(() => session === s && showOverlay(parts), result.hold ?? 600);
 }
 
 function goHome() {
