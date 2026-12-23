@@ -1,6 +1,6 @@
 // The shell: home screen, game loop, pause and result screens.
 // Games only simulate and draw; see README.md for the contract.
-import { games, gameFile } from './games.js';
+import { games, shelves, gameFile } from './games.js';
 import { load, save } from './store.js';
 import { tone, cheer, soundOn, toggleSound } from './sound.js';
 
@@ -11,14 +11,19 @@ const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
 const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
 /* ---------- Home ---------- */
+const tabs = [$('tab-2'), $('tab-1')];
+
 function buildHome() {
-  for (const [players, title] of [[2, 'Two players'], [1, 'Going solo!']]) {
+  for (const [players, title, ids] of shelves) {
     const section = document.createElement('section');
-    section.innerHTML = `<h2>${title}</h2><div class="grid p${players}"></div>`;
-    for (const game of games.filter((g) => g.players === players)) {
+    section.dataset.players = players;
+    section.innerHTML = `<h2>${title}</h2><div class="grid"></div>`;
+    for (const id of ids) {
+      const game = games.find((g) => g.id === id);
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'tile';
+      tile.dataset.id = id;
       tile.style.backgroundColor = game.color;
       tile.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${game.art}</svg><span>${game.name}</span>`;
       tile.addEventListener('click', () => open(game));
@@ -26,6 +31,19 @@ function buildHome() {
     }
     $('sections').append(section);
   }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      showTab(tab);
+      home.scrollTop = 0;
+      save('tab', tab.id);
+    });
+  }
+  showTab(tabs.find((tab) => tab.id === load('tab')) ?? tabs[0]);
+}
+
+function showTab(chosen) {
+  for (const tab of tabs) tab.setAttribute('aria-pressed', tab === chosen);
+  for (const section of $('sections').children) section.hidden = `tab-${section.dataset.players}` !== chosen.id;
 }
 
 function showNotice() {

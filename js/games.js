@@ -252,6 +252,78 @@ export const games = [
     art: `<circle cx="50" cy="50" r="44" fill="#fff"/><circle cx="50" cy="50" r="33" fill="#24a8ff"/><circle cx="50" cy="50" r="22" fill="#ff3b57"/><circle cx="50" cy="50" r="10" fill="#ffe600"/><path class="l" stroke="#111" d="M50 50L94 94M80 94H94V80"/>`,
   },
   {
+    id: 'go', name: 'Go', players: 2, turns: true, color: '#ffb35c',
+    help: [
+      "Hold more of the board than the other player when the game ends.",
+      "Drag to line up a stone, then let go. Surround stones on every side to capture them.",
+      "Capture any lost stones before you both pass, because every stone left counts. Going second is worth 5.5 points.",
+    ],
+    art: `<rect x="4" y="4" width="92" height="92" fill="#ffd598"/><path class="l" stroke="#111" style="stroke-width:3" d="M4 26H96M4 50H96M4 74H96M26 4V96M50 4V96M74 4V96"/><circle cx="50" cy="50" r="11" fill="#ffe600"/><circle cx="50" cy="26" r="11" fill="#ff3b57"/><circle cx="26" cy="50" r="11" fill="#ff3b57"/><circle cx="74" cy="50" r="11" fill="#ff3b57"/><circle cx="74" cy="74" r="11" fill="#ffe600"/>`,
+  },
+  {
+    id: 'fox-and-geese', name: 'Fox and Geese', players: 2, turns: true, color: '#9df08b',
+    help: [
+      "The fox tries to catch geese. The geese try to trap the fox so it can't move.",
+      "The fox moves one step in any direction, or jumps a goose to catch it. Geese step ahead or sideways, never back.",
+      "The fox wins with 5 geese left. The sides swap in a rematch.",
+    ],
+    art: `<path fill="#ff8a3c" d="M8 10L30 26H70L92 10V50C92 72 68 88 50 94C32 88 8 72 8 50Z"/><path fill="#fff" d="M8 50C24 48 40 60 50 94C32 88 8 72 8 50ZM92 50C76 48 60 60 50 94C68 88 92 72 92 50Z"/><circle cx="34" cy="46" r="5" fill="#111"/><circle cx="66" cy="46" r="5" fill="#111"/><circle cx="50" cy="86" r="8" fill="#111"/>`,
+  },
+  {
+    id: 'crazy-eights', name: 'Crazy Eights', players: 2, turns: true, color: '#ff9ec4',
+    help: [
+      "Be the first to get rid of all your cards.",
+      "Tap a card that matches the suit or the number of the one in the middle. Eights go on anything, and you pick the next suit.",
+      "Nothing fits? Draw up to three cards. Pass the phone over between turns.",
+    ],
+    art: `<rect x="10" y="22" width="44" height="62" rx="6" fill="#24a8ff" transform="rotate(-12 32 53)"/><rect x="42" y="16" width="48" height="68" rx="6" fill="#fff" transform="rotate(8 66 50)"/><text x="66" y="66">8</text>`,
+  },
+  {
+    id: 'pig', name: 'Pig', players: 2, turns: true, color: '#ffb35c',
+    help: [
+      "Be the first to reach 100 points.",
+      "Tap Roll to add to your pot. Tap Bank to keep it and end your turn.",
+      "Roll a 1 and you lose the whole pot. How far will you push it?",
+    ],
+    art: `<circle cx="50" cy="54" r="38" fill="#ff9ec4"/><path fill="#ff9ec4" d="M16 34L14 8L40 20ZM84 34L86 8L60 20Z"/><ellipse cx="50" cy="64" rx="19" ry="14" fill="#ff6f9f"/><circle cx="43" cy="64" r="3" fill="#111"/><circle cx="57" cy="64" r="3" fill="#111"/><circle cx="35" cy="42" r="4" fill="#111"/><circle cx="65" cy="42" r="4" fill="#111"/>`,
+  },
+  {
+    id: 'shuffleboard', name: 'Shuffleboard', players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Score the most over two rounds of four pucks each.",
+      "Pull back anywhere, then let go to slide. Pull further to go faster.",
+      "Pucks score where they stop, so knock the other player's away. Off the table scores nothing.",
+    ],
+    art: `<rect x="20" y="2" width="60" height="96" fill="#ffe2b8"/><rect x="20" y="28" width="60" height="44" fill="#ffb35c"/><rect x="20" y="41" width="60" height="18" fill="#ffe600"/><circle cx="38" cy="50" r="11" fill="#ff3b57"/><circle cx="63" cy="64" r="11" fill="#ffe600"/><circle cx="50" cy="86" r="11" fill="#ff3b57"/>`,
+  },
+  {
+    id: 'nim', name: 'Nim', players: 2, turns: true, color: '#c9a7ff',
+    help: [
+      "Take the last match to win the round. First to win 3 rounds.",
+      "Tap matches in one row to pick them, then tap Take. You can take as many as you like.",
+      "You can only take from one row each turn.",
+    ],
+    art: `<rect x="14" y="22" width="10" height="70" fill="#ffd598"/><circle cx="19" cy="20" r="11" fill="#ff3b57"/><rect x="38" y="22" width="10" height="70" fill="#ffd598"/><circle cx="43" cy="20" r="11" fill="#ff3b57"/><rect x="62" y="22" width="10" height="70" fill="#ffd598"/><circle cx="67" cy="20" r="11" fill="#ff3b57"/><path class="l" stroke="#111" d="M88 30V84"/>`,
+  },
+  {
+    id: 'snakes-and-ladders', name: 'Snakes and Ladders', players: 2, turns: true, color: '#9df08b',
+    help: [
+      "Be the first to reach square 100.",
+      "Tap your sign to roll. Your counter moves by itself.",
+      "Ladders take you up and snakes take you down. Roll a 6 to go again.",
+    ],
+    art: `<path class="l" stroke="#111" style="stroke-width:13" d="M66 92C96 74 50 58 76 40C90 30 84 16 70 16"/><path class="l" stroke="#c9a7ff" style="stroke-width:6" d="M66 92C96 74 50 58 76 40C90 30 84 16 70 16"/><circle cx="66" cy="16" r="10" fill="#c9a7ff"/><path class="l" stroke="#111" d="M12 94L24 6M36 94L48 6M15 74H39M18 52H42M21 30H45"/>`,
+  },
+  {
+    id: 'rock-paper-scissors', name: 'Rock Paper Scissors', players: 2, color: '#8ee3ff',
+    help: [
+      "Rock beats scissors, scissors beat paper, and paper beats rock. First to 3 wins.",
+      "Wait for \"Shoot!\", then both tap your pick at once.",
+      "Be quick. If you don't pick in time, you lose the round.",
+    ],
+    art: `<path fill="#b9b9b9" d="M6 40L16 14L38 8L54 24L48 48L18 54Z"/><rect x="60" y="8" width="32" height="42" fill="#fff"/><path class="l" stroke="#111" d="M66 58L38 84M36 58L64 84"/><circle cx="32" cy="88" r="8" fill="#ff3b57"/><circle cx="70" cy="88" r="8" fill="#ff3b57"/>`,
+  },
+  {
     id: 'snake', name: 'Snake', players: 1, color: '#c9a7ff',
     help: [
       "Eat the red dots to grow and score.",
@@ -486,6 +558,20 @@ export const games = [
     ],
     art: `<rect x="6" y="18" width="26" height="50" fill="#fff"/><rect x="37" y="18" width="26" height="50" fill="#fff"/><rect x="68" y="54" width="26" height="14" fill="#8d5a2b"/><text class="s" x="19" y="54">1</text><text class="s" x="50" y="54">2</text><rect x="2" y="68" width="96" height="20" fill="#d99a5b"/>`,
   },
+];
+
+/** How the home screen sorts them: tab (players), heading, games. */
+export const shelves = [
+  [2, 'Fast fingers', ['air-hockey', 'table-soccer', 'tug-of-war', 'sumo-push', 'reaction-duel', 'tap-sprint', 'rock-paper-scissors']],
+  [2, 'Quick thinkers', ['four-in-a-row', 'tic-tac-toe', 'ultimate-tic-tac-toe', 'dots-and-boxes', 'five-in-a-row', 'nim']],
+  [2, 'Board games', ['chess', 'checkers', 'reversi', 'backgammon', 'go', 'mancala', 'nine-mens-morris', 'fox-and-geese', 'snakes-and-ladders']],
+  [2, 'Take aim', ['pocket-pool', 'mini-golf', 'bowling', 'darts', 'archery', 'shuffleboard', 'penalty-shootout']],
+  [2, 'Cards, dice and secrets', ['crazy-eights', 'dominoes', 'pig', 'memory-match', 'sea-battle', 'hangman']],
+  [1, 'Solitaire', ['klondike', 'spider', 'freecell', 'pyramid', 'golf-solitaire', 'yukon', 'scorpion', 'aces-up', 'mahjong-solitaire']],
+  [1, 'Number puzzles', ['2048', 'sudoku', 'mine-finder', 'fifteen-puzzle', 'magic-square', 'number-code']],
+  [1, 'Word puzzles', ['word-search', 'word-scramble', 'secret-code']],
+  [1, 'Brain teasers', ['picture-grid', 'peg-solitaire', 'tower', 'eight-queens', 'knights-tour', 'maze']],
+  [1, 'Quick play', ['snake', 'shut-the-box']],
 ];
 
 export const gameFile = (id) => `games/${id}.js`;

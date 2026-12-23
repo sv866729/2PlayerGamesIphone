@@ -35,6 +35,14 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Bowling | 2 | Five frames each, with strikes and spares. |
 | Darts | 2 | Count down from 201 to exactly zero. |
 | Archery | 2 | A moving target and a changing wind. Six arrows each. |
+| Go | 2 | Surround the most space on a 9x9 board. |
+| Fox and Geese | 2 | One hungry fox against thirteen geese. |
+| Crazy Eights | 2 | Match cards to empty your hand first. |
+| Pig | 2 | Roll for points, but a 1 loses them. |
+| Shuffleboard | 2 | Slide pucks onto the scoring bands. |
+| Nim | 2 | Take matches. Whoever takes the last one wins. |
+| Snakes and Ladders | 2 | Climb the ladders and dodge the snakes. |
+| Rock Paper Scissors | 2 | Tap together on "Shoot!" First to 3. |
 | Snake | 1 | Swipe anywhere to turn. |
 | 2048 | 1 | Swipe to slide and merge tiles. |
 | Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
@@ -92,7 +100,7 @@ games/<id>.js           one file per game
 
 ## Add a game
 
-1. Add an entry to `js/games.js`. The home screen and offline storage use this list.
+1. Add an entry to `js/games.js`. Offline storage uses this list. Then add its id to `shelves` in the same file to put it on the home screen.
 2. Create `games/<id>.js`, which exports one function:
 
 ```js

@@ -2,14 +2,14 @@
 import { INK, WHITE, BLUE, text, shape } from './comic.js';
 
 // Suits alternate in colour: odd numbers are red.
-const SUITS = [
+export const SUITS = [
   'M12 2C5 9 2 11 2 15a5 5 0 0 0 9 3l-2 4h6l-2-4a5 5 0 0 0 9-3c0-4-3-6-10-13z',             // spade
   'M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-3 7-10 13z',                       // heart
   'M12 2a5 5 0 0 1 4.3 7.5A5 5 0 1 1 13 17l2 5H9l2-5a5 5 0 1 1-3.3-7.5A5 5 0 0 1 12 2z', // club
   'M12 1l8 11-8 11-8-11z',                                                                   // diamond
 ].map((d) => new Path2D(d));
 const RANKS = [, 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const RED_INK = '#e0142f';
+export const RED_INK = '#e0142f';
 
 export const isRed = (card) => card.suit % 2 === 1;
 
