@@ -13,9 +13,15 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Tic-Tac-Toe | 2 | First to win 3 rounds. |
 | Paddle Duel | 2 | Slide your paddle to return the ball. First to 7. |
 | Dots and Boxes | 2 | Tap to draw a line. Close a box to claim it and go again. |
+| Checkers | 2 | Tap a piece, then a square. Jumps are compulsory. |
+| Reversi | 2 | Trap the other colour between yours to flip it. |
+| Tug of War | 2 | Tap your half as fast as you can. First to win 2 rounds. |
+| Memory Match | 2 | Find pairs. A match earns another go. |
 | Snake | 1 | Swipe anywhere to turn. |
 | 2048 | 1 | Swipe to slide and merge tiles. |
 | Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
+| Brick Breaker | 1 | Slide the paddle and clear each wall. 3 lives. |
+| Klondike | 1 | Classic solitaire, one card at a time. Drag cards or tap to send them. |
 
 Best scores and times are saved on the phone.
 
@@ -33,6 +39,7 @@ css/app.css             all styling
 js/app.js               shell: home screen, game loop, pause, results
 js/games.js             the list of games
 js/comic.js             the comic-book drawing kit for canvas games
+js/cards.js             playing cards for the solitaire games
 js/touch.js             two-finger, tap and swipe input
 js/sound.js, store.js   sound effects, saved data
 fonts/                  Bangers lettering (SIL Open Font License)

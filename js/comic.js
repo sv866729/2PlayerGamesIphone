@@ -77,6 +77,22 @@ export function text(g, words, x, y, size, { fill = INK, outline = 0, turn = 0 }
   g.restore();
 }
 
+/** Draw a Path2D made on a 24x24 grid, centred on (x, y). */
+export function shape(g, path, x, y, size, fill, line = 2) {
+  g.save();
+  g.translate(x - size / 2, y - size / 2);
+  g.scale(size / 24, size / 24);
+  g.lineJoin = 'round';
+  g.fillStyle = fill;
+  g.fill(path);
+  if (line) {
+    g.strokeStyle = INK;
+    g.lineWidth = line;
+    g.stroke(path);
+  }
+  g.restore();
+}
+
 /** A POW!-style burst with a word in it. */
 export function burst(g, x, y, r, words, { fill = YELLOW, turn = 0 } = {}) {
   g.save();

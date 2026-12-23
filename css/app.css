@@ -132,6 +132,8 @@ h2 { margin: 24px 0 12px; font-size: 30px; font-weight: 400; line-height: 1; }
 .p1 .tile svg { width: 64px; height: 64px; }
 .p1 .tile span { font-size: 16px; padding: 1px 5px; letter-spacing: 0; }
 /* An odd game out takes the whole row, so the grid never ends in a hole. */
+.p1 .tile:last-child:nth-child(3n + 2) { grid-column: span 2; }
+.p1 .tile:last-child:nth-child(3n + 1),
 .p2 .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ---------- Play ---------- */
