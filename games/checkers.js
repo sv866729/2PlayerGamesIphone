@@ -1,6 +1,6 @@
 // Checkers. Tap a piece, then where it goes. If you can jump, you must, and a
 // piece keeps jumping while it can. Reach the far side to make a king.
-import { INK, WHITE, PURPLE, YELLOW, GREEN, PLAYERS, halftone, disc, box, shape, turnSigns } from '../js/comic.js';
+import { WHITE, PURPLE, YELLOW, GREEN, PLAYERS, halftone, disc, box, shape, turnSigns } from '../js/comic.js';
 import { onTap } from '../js/touch.js';
 
 const N = 8, SLIDE = 0.14;

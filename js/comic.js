@@ -166,3 +166,15 @@ export function curtain(g, w, h, player, lines) {
   lines.forEach((line, i) => text(g, line, w / 2, h * 0.62 + i * 40, i ? 24 : 32, i ? {} : { fill: WHITE, outline: 8 }));
   g.restore();
 }
+
+/** A row of equal buttons, and which one (or -1) a tap at (px, py) hit. */
+export function buttonRow(g, labels, x, y, w, h, { on = -1, size = 23, off = [] } = {}) {
+  const wide = (w - 10 * (labels.length - 1)) / labels.length;
+  labels.forEach((label, i) => {
+    const dull = off.includes(i), bx = x + i * (wide + 10);
+    box(g, bx, y, wide, h, i === on ? YELLOW : WHITE, { shadow: dull || i === on ? 0 : 4 });
+    text(g, label, bx + wide / 2, y + h / 2 + 2, size, { fill: dull ? '#999' : INK });
+  });
+}
+export const buttonAt = (count, x, y, w, h, px, py) => (
+  px < x || px > x + w || py < y - 4 || py > y + h + 6 ? -1 : Math.min(count - 1, Math.floor(((px - x) / (w + 10)) * count)));

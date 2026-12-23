@@ -16,8 +16,9 @@ const DRAG = 7; // px a finger moves before a tap becomes a drag
  *   press(pile, change)           optional: handle a tap on a whole pile (a stock);
  *                                 call change() just before changing anything
  *   moved(from, to)               optional: after a move, such as turning a card up
- *   solved()                      true once the rest plays itself out
+ *   solved()                      optional: true once the rest plays itself out
  *   loose(pile)                   optional: indexes free to go home while it does
+ *   won()                         optional: when that is not simply every card home
  *   note(pile)                    optional: words for an empty pile
  */
 export function solitaire({ canvas, tone, signal, setScore, finish }, piles, rules) {
@@ -84,7 +85,7 @@ export function solitaire({ canvas, tone, signal, setScore, finish }, piles, rul
   }
 
   function checkWin() {
-    if (homes.reduce((n, p) => n + p.cards.length, 0) < total) return;
+    if (over || !(rules.won?.() ?? homes.reduce((n, p) => n + p.cards.length, 0) === total)) return;
     over = true;
     eachCard((card, x, y) => Object.assign(card, { x, y }));
     [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.18, 0.2, 'triangle', i * 0.1));
@@ -107,7 +108,7 @@ export function solitaire({ canvas, tone, signal, setScore, finish }, piles, rul
       }
     }
   }
-  const solved = () => started && rules.solved();
+  const solved = () => started && (rules.solved?.() ?? false);
 
   /* ---------- Touch ---------- */
   const place = (e) => {
@@ -149,7 +150,10 @@ export function solitaire({ canvas, tone, signal, setScore, finish }, piles, rul
     }
     press = null;
     if (button) undo();
-    else if (pile?.tap) rules.press(pile, change);
+    else if (pile?.tap) {
+      rules.press(pile, change);
+      checkWin();
+    }
     else if (index >= 0) send(pile, index);
   }, { signal });
   canvas.addEventListener('pointercancel', (e) => { if (press?.id === e.pointerId) letGo(); }, { signal });

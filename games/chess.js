@@ -1,6 +1,6 @@
 // Chess, with every rule: castling, en passant, promotion, and draws by
 // stalemate, repetition, fifty quiet moves or too few pieces.
-import { INK, WHITE, RED, GREEN, YELLOW, PLAYERS, halftone, box, shape, disc, turnSigns } from '../js/comic.js';
+import { WHITE, GREEN, PLAYERS, halftone, box, shape, disc, turnSigns } from '../js/comic.js';
 import { onTap } from '../js/touch.js';
 
 const N = 8;

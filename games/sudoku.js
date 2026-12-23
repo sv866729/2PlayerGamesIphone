@@ -1,5 +1,5 @@
 // Sudoku. Every puzzle is made on the spot and has exactly one answer.
-import { INK, WHITE, RED, YELLOW, PINK, halftone, box, text } from '../js/comic.js';
+import { INK, WHITE, YELLOW, PINK, halftone, box, text } from '../js/comic.js';
 import { onTap } from '../js/touch.js';
 
 const CELLS = [...Array(81).keys()];

@@ -1,11 +1,10 @@
 // Dominoes. Match the numbers at either end of the line. First to play every
 // tile wins; if nobody can go, the fewest dots left wins. Hands stay secret.
-import { INK, WHITE, GREEN, YELLOW, SKY, PLAYERS, halftone, disc, text, box, curtain, face } from '../js/comic.js';
+import { INK, WHITE, GREEN, YELLOW, SKY, PLAYERS, halftone, text, box, curtain, face } from '../js/comic.js';
+import { drawPips } from '../js/dice.js';
 import { onTap } from '../js/touch.js';
 
 const HAND = 7;
-const PIPS = [[], [[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, 1], [-1, 1], [1, -1]],
-  [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]]];
 
 export function newDeal() {
   const tiles = [];
@@ -134,7 +133,7 @@ export default function create({ canvas, tone, cheer, signal, first, finish }) {
     g.lineTo(s * 0.36, 0);
     g.stroke();
     [[a, -s / 2], [b, s / 2]].forEach(([n, y0]) => {
-      for (const [px, py] of PIPS[n]) disc(g, px * s * 0.26, y0 + py * s * 0.26, s * 0.095, INK, { line: 0 });
+      drawPips(g, n, 0, y0, s);
     });
     g.restore();
   }

@@ -41,6 +41,26 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Klondike | 1 | Classic solitaire, one card at a time. Drag cards or tap to send them. |
 | Sudoku | 1 | A new puzzle every time, with notes and undo. |
 | FreeCell | 1 | Solitaire with every card face up. |
+| Spider | 1 | Solitaire with two packs and two suits. |
+| Yukon | 1 | Solitaire with no deck. Move any face-up card. |
+| Scorpion | 1 | Build four whole suits on the table. |
+| Golf Solitaire | 1 | Clear the table one card up or down at a time. |
+| Aces Up | 1 | Throw out cards until only the aces are left. |
+| Pyramid | 1 | Pair up cards that make 13. |
+| Mahjong Solitaire | 1 | Match pairs of free tiles. |
+| 15 Puzzle | 1 | Slide the numbers into order. |
+| Picture Grid | 1 | Use the number clues to reveal a picture. |
+| Peg Solitaire | 1 | Jump pegs until one is left. |
+| Word Search | 1 | Find the hidden words. |
+| Eight Queens | 1 | Place eight queens that never meet. |
+| Knight's Tour | 1 | Visit every square with a knight. |
+| Tower | 1 | Move the stack, one disc at a time. The Tower of Hanoi. |
+| Maze | 1 | Find the way through three mazes. |
+| Word Scramble | 1 | Unscramble words against the clock. |
+| Secret Code | 1 | Crack the code to read a famous saying. |
+| Number Code | 1 | Find the four digits. Also known as Bulls and Cows. |
+| Magic Square | 1 | Make every line add up to 34. |
+| Shut the Box | 1 | Roll, then flip tiles that match the total. |
 
 Best scores and times are saved on the phone.
 
@@ -61,6 +81,9 @@ js/comic.js             the comic-book drawing kit for canvas games
 js/cards.js             playing cards for the solitaire games
 js/solitaire.js         the card table: dragging, undo, clock and win
 js/discs.js             sliding, colliding discs
+js/dice.js              rolling and drawing dice
+js/clock.js             the clock for timed solo games
+js/words.js             words for the word games
 js/touch.js             two-finger, tap and swipe input
 js/sound.js, store.js   sound effects, saved data
 fonts/                  Bangers lettering (SIL Open Font License)

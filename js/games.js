@@ -306,6 +306,186 @@ export const games = [
     ],
     art: '<rect x="8" y="22" width="44" height="66" fill="#fff"/><rect x="46" y="10" width="46" height="68" fill="#fff"/><path fill="#111" d="M69 26C56 39 51 44 51 51a9 9 0 0 0 16 5l-4 10h12l-4-10a9 9 0 0 0 16-5c0-7-5-12-18-25z"/>',
   },
+  {
+    id: 'spider', name: 'Spider', players: 1, timed: true, color: '#c9a7ff',
+    help: [
+      "Build eight full runs from king down to ace, each in one suit. Full runs leave the table.",
+      "Drag or tap to move. Any card can go on one that's one higher, but only runs of one suit move together.",
+      "Tap the deck to deal a card to every column. Fill empty columns first.",
+    ],
+    art: `<path class="l" stroke="#111" d="M34 40L14 26L6 36M32 52H6M34 62L14 78M66 40L86 26L94 36M68 52H94M66 62L86 78"/><circle cx="50" cy="56" r="22" fill="#ff3b57"/><circle cx="50" cy="30" r="12" fill="#111"/>`,
+  },
+  {
+    id: 'yukon', name: 'Yukon', players: 1, timed: true, color: '#9df08b',
+    help: [
+      "Move every card to the four piles at the top, from ace to king by suit.",
+      "Build down in alternating colors. Any face-up card can move, along with everything on it.",
+      "Only a king can fill an empty column.",
+    ],
+    art: `<rect x="8" y="30" width="40" height="58" rx="5" fill="#fff"/><rect x="30" y="20" width="40" height="58" rx="5" fill="#24a8ff"/><rect x="52" y="34" width="40" height="58" rx="5" fill="#fff"/><path fill="#ff3b57" d="M72 52L84 66L72 80L60 66Z"/>`,
+  },
+  {
+    id: 'scorpion', name: 'Scorpion', players: 1, timed: true, color: '#ff9ec4',
+    help: [
+      "Build all four suits on the table, each from king down to ace.",
+      "A card goes on the next one up in the same suit. Any face-up card can move, along with everything on it.",
+      "Tap the deck once for three extra cards. Only a king can fill an empty column.",
+    ],
+    art: `<path class="l" stroke="#111" style="stroke-width:13" d="M30 78C70 90 92 60 76 34C66 18 46 22 48 36"/><path class="l" stroke="#ff3b57" style="stroke-width:7" d="M30 78C70 90 92 60 76 34C66 18 46 22 48 36"/><path fill="#ffe600" d="M40 34L58 34L46 54Z"/><circle cx="24" cy="74" r="14" fill="#ff3b57"/>`,
+  },
+  {
+    id: 'golf-solitaire', name: 'Golf Solitaire', players: 1, timed: true, color: '#9df08b',
+    help: [
+      "Clear all the cards from the table.",
+      "Tap an end card that's one higher or lower than the card at the top. Aces and kings connect.",
+      "No moves? Tap the deck for a new card.",
+    ],
+    art: `<rect x="8" y="22" width="40" height="58" rx="5" fill="#fff"/><rect x="46" y="34" width="40" height="58" rx="5" fill="#fff"/><text x="28" y="63">7</text><text x="66" y="75">8</text>`,
+  },
+  {
+    id: 'aces-up', name: 'Aces Up', players: 1, timed: true, color: '#8ee3ff',
+    help: [
+      "Get rid of everything except the four aces.",
+      "Tap a card to throw it out when a higher card of the same suit is showing. Aces are high.",
+      "Cards can move to an empty column. Tap the deck to deal four more.",
+    ],
+    art: `<rect x="28" y="14" width="44" height="72" rx="5" fill="#fff"/><text x="50" y="64">A</text>`,
+  },
+  {
+    id: 'pyramid', name: 'Pyramid', players: 1, timed: true, color: '#ffb35c',
+    help: [
+      "Clear the pyramid by removing pairs that add up to 13.",
+      "Tap two uncovered cards. Jacks are 11, queens 12, and kings go on their own.",
+      "Tap the deck for more cards. It goes around as often as you like.",
+    ],
+    art: `<rect x="33" y="6" width="34" height="40" rx="5" fill="#fff"/><rect x="14" y="30" width="34" height="40" rx="5" fill="#ffe600"/><rect x="52" y="30" width="34" height="40" rx="5" fill="#fff"/><rect x="-2" y="56" width="34" height="40" rx="5" fill="#fff"/><rect x="33" y="56" width="34" height="40" rx="5" fill="#ff3b57"/><rect x="68" y="56" width="34" height="40" rx="5" fill="#fff"/>`,
+  },
+  {
+    id: 'mahjong-solitaire', name: 'Mahjong Solitaire', players: 1, timed: true, color: '#8ee3ff',
+    help: [
+      "Clear the board by matching pairs of tiles.",
+      "Tap two matching tiles. A tile is free if nothing is on top and its left or right side is open.",
+      "Stuck? Hint shows a pair, and Shuffle mixes the tiles that are left.",
+    ],
+    art: `<rect x="12" y="20" width="34" height="46" rx="5" fill="#fff"/><rect x="54" y="20" width="34" height="46" rx="5" fill="#fff"/><rect x="33" y="42" width="34" height="46" rx="5" fill="#ffe600"/><circle cx="50" cy="65" r="10" fill="#ff3b57"/>`,
+  },
+  {
+    id: 'fifteen-puzzle', name: '15 Puzzle', players: 1, timed: true, color: '#24a8ff',
+    help: [
+      "Put the numbers in order from 1 to 15, with the gap last.",
+      "Tap a tile in line with the gap to slide it. A whole row can move at once.",
+      "Solve the top row first, then the left side.",
+    ],
+    art: `<rect x="6" y="6" width="42" height="42" fill="#ffe600"/><rect x="52" y="6" width="42" height="42" fill="#fff"/><rect x="6" y="52" width="42" height="42" fill="#fff"/><text class="s" x="27" y="38">1</text><text class="s" x="73" y="38">2</text><text class="s" x="27" y="84">3</text>`,
+  },
+  {
+    id: 'picture-grid', name: 'Picture Grid', players: 1, timed: true, color: '#ff9ec4',
+    help: [
+      "Fill the right squares to reveal a hidden picture.",
+      "The numbers tell you how long each group of filled squares is, in order. Tap or drag to fill.",
+      "Use Cross out to mark squares you know are empty.",
+    ],
+    art: `<rect x="8" y="8" width="84" height="84" fill="#fff"/><path fill="#ff3b57" style="stroke-width:3" d="M22 22H43V36H57V22H78V50H64V64H57V78H43V64H36V50H22Z"/>`,
+  },
+  {
+    id: 'peg-solitaire', name: 'Peg Solitaire', players: 1, color: '#ffb35c',
+    help: [
+      "Remove as many pegs as you can. The best finish is one peg in the middle.",
+      "Tap a peg, then a green hole two away. The peg you jump over comes off.",
+      "You score 1 for every peg removed.",
+    ],
+    art: `<circle cx="50" cy="50" r="45" fill="#d99a5b"/><circle cx="50" cy="22" r="9" fill="#ff3b57"/><circle cx="22" cy="50" r="9" fill="#ff3b57"/><circle cx="50" cy="50" r="9" fill="#6e431c"/><circle cx="78" cy="50" r="9" fill="#ff3b57"/><circle cx="50" cy="78" r="9" fill="#ffe600"/>`,
+  },
+  {
+    id: 'word-search', name: 'Word Search', players: 1, timed: true, color: '#8ee3ff',
+    help: [
+      "Find all the words listed under the grid.",
+      "Drag from the first letter to the last.",
+      "Words can run across, down or diagonally.",
+    ],
+    art: `<rect x="6" y="6" width="88" height="88" fill="#fff"/><rect x="10" y="37" width="80" height="28" rx="14" fill="#ffe600"/><text class="s" x="22" y="31">Q</text><text class="s" x="50" y="31">T</text><text class="s" x="78" y="31">B</text><text class="s" x="22" y="61">C</text><text class="s" x="50" y="61">A</text><text class="s" x="78" y="61">T</text><text class="s" x="22" y="91">M</text><text class="s" x="50" y="91">O</text><text class="s" x="78" y="91">E</text>`,
+  },
+  {
+    id: 'eight-queens', name: 'Eight Queens', players: 1, timed: true, color: '#c9a7ff',
+    help: [
+      "Place eight queens so none of them attack each other.",
+      "Tap a square to add a queen, and tap her again to take her away. The gray one stays put.",
+      "Queens attack along rows, columns and diagonals. Dots mark squares under attack.",
+    ],
+    art: `<path fill="#ffe600" d="M8 24L30 46L36 12L50 42L64 12L70 46L92 24L80 74H20Z"/><rect x="18" y="74" width="64" height="16" fill="#ffe600"/>`,
+  },
+  {
+    id: 'knights-tour', name: "Knight's Tour", players: 1, color: '#24a8ff',
+    help: [
+      "Visit all 36 squares without landing on one twice.",
+      "Tap any square to start, then tap a green dot. The knight moves in an L: two squares one way, one the other.",
+      "Keep to the edges early, and save the middle.",
+    ],
+    art: `<path class="l" stroke="#ffe600" d="M16 84V28H50"/><circle cx="16" cy="84" r="9" fill="#fff"/><path fill="#ff3b57" d="M50 92V78C50 62 66 58 66 46L50 54L40 44L54 24L58 12L70 20C90 26 94 48 90 80V92Z"/>`,
+  },
+  {
+    id: 'tower', name: 'Tower', players: 1, timed: true, color: '#8ee3ff',
+    help: [
+      "Move the whole tower to the post on the right.",
+      "Drag a disc to another post, or tap one post and then the other.",
+      "A disc can't go on a smaller one. It can be done in 31 moves.",
+    ],
+    art: `<rect x="45" y="8" width="10" height="78" fill="#8d5a2b"/><rect x="34" y="28" width="32" height="18" fill="#ffe600"/><rect x="24" y="46" width="52" height="18" fill="#ff3b57"/><rect x="12" y="64" width="76" height="18" fill="#9df08b"/><rect x="4" y="82" width="92" height="10" fill="#d99a5b"/>`,
+  },
+  {
+    id: 'maze', name: 'Maze', players: 1, timed: true, color: '#9df08b',
+    help: [
+      "Get through three mazes as fast as you can. Each one is bigger.",
+      "Drag along the path to lead the red ball to the yellow flag.",
+      "Your trail rubs out when you turn back.",
+    ],
+    art: `<rect x="6" y="6" width="88" height="88" fill="#fff"/><path class="l" stroke="#111" d="M28 6V50H50M50 28V72H28M72 94V28M50 28H72"/><circle cx="17" cy="20" r="8" fill="#ff3b57"/><path fill="#ffe600" d="M80 64L94 71L80 78Z"/>`,
+  },
+  {
+    id: 'word-scramble', name: 'Word Scramble', players: 1, color: '#ffb35c',
+    help: [
+      "Unscramble as many words as you can in two minutes.",
+      "Tap the letters in order. Tap one in your answer to take it back.",
+      "Stuck? Mix the letters, or skip to the next word.",
+    ],
+    art: `<rect x="4" y="34" width="36" height="36" fill="#fff" transform="rotate(-12 22 52)"/><rect x="34" y="20" width="36" height="36" fill="#ffe600" transform="rotate(8 52 38)"/><rect x="58" y="50" width="36" height="36" fill="#fff" transform="rotate(-6 76 68)"/><text class="s" x="22" y="62">W</text><text class="s" x="52" y="48">O</text><text class="s" x="76" y="78">R</text>`,
+  },
+  {
+    id: 'secret-code', name: 'Secret Code', players: 1, timed: true, color: '#8ee3ff',
+    help: [
+      "Work out the hidden saying. Every letter has been swapped for another.",
+      "Tap a letter, then type your guess. It fills in everywhere that letter appears.",
+      "Start with the short words. The gray letters are given.",
+    ],
+    art: `<rect x="16" y="44" width="68" height="48" fill="#ffe600"/><path class="l" stroke="#111" d="M30 44V28C30 2 70 2 70 28V44"/><circle cx="50" cy="63" r="7" fill="#111"/><path class="l" stroke="#111" d="M50 63V78"/>`,
+  },
+  {
+    id: 'number-code', name: 'Number Code', players: 1, timed: true, color: '#ff9ec4',
+    help: [
+      "Find the four secret digits in ten guesses. They're all different.",
+      "Tap four digits, then Guess.",
+      "A green dot means a digit is in the right place. A white dot means it's in the code but somewhere else.",
+    ],
+    art: `<rect x="4" y="26" width="44" height="48" fill="#fff"/><rect x="52" y="26" width="44" height="48" fill="#ffe600"/><text class="s" x="26" y="60">4</text><text class="s" x="74" y="60">?</text><circle cx="38" cy="88" r="7" fill="#9df08b"/><circle cx="62" cy="88" r="7" fill="#fff"/>`,
+  },
+  {
+    id: 'magic-square', name: 'Magic Square', players: 1, timed: true, color: '#c9a7ff',
+    help: [
+      "Fill the grid with 1 to 16 so every row, column and long diagonal adds up to 34.",
+      "Tap a square, then a number. Tap a filled square twice to empty it.",
+      "The totals turn green when a line is right.",
+    ],
+    art: `<rect x="6" y="6" width="42" height="42" fill="#fff"/><rect x="52" y="6" width="42" height="42" fill="#ffe600"/><rect x="6" y="52" width="42" height="42" fill="#ffe600"/><rect x="52" y="52" width="42" height="42" fill="#fff"/><text class="s" x="27" y="38">16</text><text class="s" x="73" y="38">3</text><text class="s" x="27" y="84">5</text><text class="s" x="73" y="84">10</text>`,
+  },
+  {
+    id: 'shut-the-box', name: 'Shut the Box', players: 1, color: '#9df08b',
+    help: [
+      "Shut all nine tiles, or as many as you can.",
+      "Tap Roll, then tap tiles that add up to the dice.",
+      "If nothing fits, the game ends. You score the total of the tiles you shut.",
+    ],
+    art: `<rect x="6" y="18" width="26" height="50" fill="#fff"/><rect x="37" y="18" width="26" height="50" fill="#fff"/><rect x="68" y="54" width="26" height="14" fill="#8d5a2b"/><text class="s" x="19" y="54">1</text><text class="s" x="50" y="54">2</text><rect x="2" y="68" width="96" height="20" fill="#d99a5b"/>`,
+  },
 ];
 
 export const gameFile = (id) => `games/${id}.js`;

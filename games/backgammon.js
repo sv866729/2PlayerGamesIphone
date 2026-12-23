@@ -1,6 +1,7 @@
 // Backgammon. Race all fifteen pieces home and off the board. The dice roll
 // themselves; tap a piece, then where it goes.
 import { INK, WHITE, GREEN, PLAYERS, halftone, disc, box, text, turnSigns } from '../js/comic.js';
+import { drawDie, roll } from '../js/dice.js';
 import { onTap } from '../js/touch.js';
 
 /*
@@ -73,7 +74,6 @@ export default function create({ canvas, tone, cheer, signal, first, finish }) {
   let w = 0, h = 0, cw = 0, left = 0, top = 0, tall = 0;
   let men = newMen(), turn = first, dice = [], rolled = [], moves = [];
   let picked = -1, rolling = ROLL, stuck = 0, over = false;
-  const die = () => 1 + Math.floor(Math.random() * 6);
 
   // Player 0's home is the bottom right. Columns 0-5, the bar at 6, 7-12, then the tray at 13.
   const column = (n) => { const k = n <= 12 ? 12 - n : n - 13; return k < 6 ? k : k + 1; };
@@ -143,11 +143,11 @@ export default function create({ canvas, tone, cheer, signal, first, finish }) {
       if (!rolling) return;
       rolling = Math.max(0, rolling - dt);
       if (Math.floor(rolling * 14) !== Math.floor((rolling + dt) * 14)) {
-        rolled = [die(), die()];
+        rolled = [roll(), roll()];
         tone(200 + Math.random() * 120, 160, 0.03, 0.12);
       }
       if (rolling) return;
-      rolled = [die(), die()];
+      rolled = [roll(), roll()];
       dice = rolled[0] === rolled[1] ? Array(4).fill(rolled[0]) : [...rolled];
       think();
     },
@@ -210,11 +210,7 @@ export default function create({ canvas, tone, cheer, signal, first, finish }) {
         if (!rolling && unused) left2.splice(left2.indexOf(n), 1);
         const s = 32, x = x0(turn === 0 ? 10 : 3) - (faces.length * (s + 6)) / 2 + i * (s + 6) + 3, y = top + tall / 2 - s / 2;
         g.globalAlpha = unused ? 1 : 0.35;
-        box(g, x, y, s, s, WHITE, { line: 3, shadow: unused ? 3 : 0 });
-        for (const [a, b] of [[], [[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, 1], [-1, 1], [1, -1]],
-          [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]]][n]) {
-          disc(g, x + s / 2 + a * 8, y + s / 2 + b * 8, 3.4, INK, { line: 0 });
-        }
+        drawDie(g, n, x + s / 2, y + s / 2, s, { shadow: unused ? 3 : 0 });
         g.globalAlpha = 1;
       });
       const words = (p) => (over ? (p === turn ? 'All home!' : 'So close') : p !== turn ? 'Wait' : rolling ? 'Rolling' : stuck ? 'No move!' : men[p][25] ? 'Bring it in' : 'Your turn');

@@ -13,10 +13,10 @@ const RED_INK = '#e0142f';
 
 export const isRed = (card) => card.suit % 2 === 1;
 
-/** A shuffled deck of { suit: 0-3, rank: 1-13, up }. */
-export function shuffledDeck() {
+/** Shuffled cards, each { suit: 0-3, rank: 1-13, up }. Two packs of two suits is [0, 0, 0, 0, 1, 1, 1, 1]. */
+export function shuffledDeck(suits = [0, 1, 2, 3]) {
   const deck = [];
-  for (let suit = 0; suit < 4; suit++) for (let rank = 1; rank <= 13; rank++) deck.push({ suit, rank, up: false });
+  for (const suit of suits) for (let rank = 1; rank <= 13; rank++) deck.push({ suit, rank, up: false });
   for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [deck[i], deck[j]] = [deck[j], deck[i]];
