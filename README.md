@@ -17,11 +17,17 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Reversi | 2 | Trap the other colour between yours to flip it. |
 | Tug of War | 2 | Tap your half as fast as you can. First to win 2 rounds. |
 | Memory Match | 2 | Find pairs. A match earns another go. |
+| Chess | 2 | All the rules, including castling, en passant and promotion. |
+| Table Soccer | 2 | Slide to move all your players at once. First to 5. |
+| Mini Golf | 2 | Pull back and let go to putt. Fewest strokes over 6 holes. |
 | Snake | 1 | Swipe anywhere to turn. |
 | 2048 | 1 | Swipe to slide and merge tiles. |
 | Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
 | Brick Breaker | 1 | Slide the paddle and clear each wall. 3 lives. |
 | Klondike | 1 | Classic solitaire, one card at a time. Drag cards or tap to send them. |
+| Sudoku | 1 | A new puzzle every time, with notes and undo. |
+| Bubbles | 1 | Aim and fire to match three. Let go by the shooter to swap. |
+| FreeCell | 1 | Solitaire with every card face up. |
 
 Best scores and times are saved on the phone.
 
@@ -40,6 +46,7 @@ js/app.js               shell: home screen, game loop, pause, results
 js/games.js             the list of games
 js/comic.js             the comic-book drawing kit for canvas games
 js/cards.js             playing cards for the solitaire games
+js/solitaire.js         the card table: dragging, undo, clock and win
 js/touch.js             two-finger, tap and swipe input
 js/sound.js, store.js   sound effects, saved data
 fonts/                  Bangers lettering (SIL Open Font License)
@@ -70,6 +77,8 @@ export default function create({ canvas, tone, signal, first, setScore, finish }
 - `hold` in `finish` is how many milliseconds to show the final board before the result screen.
 - In `js/games.js`, `turns: true` moves the pause button off the board, and `timed: true` makes the score a time where lower is better. Pass `won: false` to `finish` for a failed timed run.
 - Draw with `js/comic.js` and read touches with `js/touch.js` so every game looks and feels the same. Give each game its own name and artwork.
+
+The help page shown before each game comes from `help` in `js/games.js`: the goal, the controls and one tip.
 
 Pause, restart, results, best scores and sound on/off come from the shell.
 

@@ -61,7 +61,7 @@ async function open(game) {
     play.className = game.players === 1 ? 'solo' : game.turns ? 'versus turns' : 'versus';
     $('score-label').textContent = game.timed ? 'Time' : 'Score';
     series = { wins: [0, 0], first: 0 };
-    start(game, module.default);
+    start(game, module.default, true);
   } catch (error) {
     console.error(error);
     notice.textContent = `${game.name} couldn't load. Check your connection and reopen the app.`;
@@ -73,7 +73,7 @@ async function open(game) {
   }
 }
 
-function start(game, create) {
+function start(game, create, explain = false) {
   stop();
   overlay.hidden = true;
   $('pause').hidden = false;
@@ -115,7 +115,8 @@ function start(game, create) {
   fit();
   s.observer = new ResizeObserver(fit);
   s.observer.observe(stage);
-  resume();
+  if (explain) showHelp('Play', resume);
+  else resume();
 }
 
 function stop() {
@@ -178,16 +179,38 @@ function text(tag, content) {
   return el;
 }
 
+/** How to play. In two-player games each player gets a copy facing them. */
+function showHelp(label, next) {
+  const { game } = session;
+  const card = (player) => {
+    const el = document.createElement('div');
+    el.className = player === 1 ? 'help far' : 'help';
+    el.append(text('h3', game.name));
+    if (game.players === 2) el.append(text('span', player === 0 ? "You're red" : "You're yellow"));
+    const list = document.createElement('ul');
+    list.append(...game.help.map((line) => text('li', line)));
+    el.append(list);
+    return el;
+  };
+  const go = button(label, next, true);
+  showOverlay(game.players === 2 ? [card(1), go, card(0)] : [card(0), go]);
+}
+
 const restart = () => start(session.game, session.create);
 
 function pause() {
   if (!session?.running) return;
   halt();
+  showPause();
+}
+
+function showPause() {
   const label = () => (soundOn() ? 'Sound: on' : 'Sound: off');
   showOverlay([
     text('h2', 'Paused'),
     button('Resume', resume, true),
     button('Restart', restart),
+    button('How to play', () => showHelp('Back', showPause)),
     button(label(), (el) => { toggleSound(); drawSoundButton(); el.textContent = label(); }),
     button('All games', goHome),
   ]);
