@@ -36,15 +36,6 @@ export const games = [
     art: `<path class="l" stroke="#111" d="M36 6V94M64 6V94M6 36H94M6 64H94"/>${X(20, 20)}${X(50, 50)}<circle cx="80" cy="20" r="11" fill="#ffe600"/><circle cx="20" cy="80" r="11" fill="#ffe600"/>`,
   },
   {
-    id: 'paddle-duel', name: 'Paddle Duel', players: 2, color: '#9df08b',
-    help: [
-      "Get the ball past the other player. First to 7 wins.",
-      "Drag in your half to slide your paddle.",
-      "Hit the ball near the end of your paddle for a sharper angle.",
-    ],
-    art: '<rect x="16" y="8" width="46" height="15" fill="#ffe600"/><rect x="38" y="77" width="46" height="15" fill="#ff3b57"/><circle cx="56" cy="50" r="10" fill="#fff"/>',
-  },
-  {
     id: 'dots-and-boxes', name: 'Dots and Boxes', players: 2, turns: true, color: '#ffb35c',
     help: [
       "Claim more boxes than the other player.",
@@ -117,6 +108,78 @@ export const games = [
     art: '<ellipse cx="50" cy="78" rx="42" ry="17" fill="#9df08b"/><path class="l" stroke="#111" d="M60 78V10"/><path fill="#ff3b57" d="M60 8L94 22L60 37Z"/><circle cx="29" cy="75" r="9" fill="#fff"/>',
   },
   {
+    id: 'ultimate-tic-tac-toe', name: 'Ultimate Tic-Tac-Toe', players: 2, turns: true, color: '#c9a7ff',
+    help: [
+      "Win three small boards in a row.",
+      "Tap a square in a green board. Three in a row wins that board.",
+      "The square you pick sends the other player to the matching board. If that board is finished, they can go anywhere.",
+    ],
+    art: `<rect x="6" y="6" width="88" height="88" fill="#fff"/><path class="l" stroke="#111" d="M35 6V94M65 6V94M6 35H94M6 65H94"/><path class="l" stroke="#ff3b57" d="M13 13L28 28M28 13L13 28M72 72L87 87M87 72L72 87"/><circle cx="50" cy="50" r="9" fill="#ffe600"/><circle cx="80" cy="20" r="9" fill="#ffe600"/>`,
+  },
+  {
+    id: 'five-in-a-row', name: 'Five in a Row', players: 2, turns: true, color: '#ffb35c',
+    help: [
+      "Get five of your pieces in a row: across, down or diagonal.",
+      "Slide to line up your piece, then let go to place it.",
+      "Slide off the board to change your mind.",
+    ],
+    art: `<path class="l" stroke="#111" style="stroke-width:4" d="M20 0V100M50 0V100M80 0V100M0 20H100M0 50H100M0 80H100"/><circle cx="20" cy="80" r="14" fill="#ff3b57"/><circle cx="50" cy="50" r="14" fill="#ff3b57"/><circle cx="80" cy="20" r="14" fill="#ff3b57"/><circle cx="50" cy="80" r="14" fill="#ffe600"/><circle cx="20" cy="50" r="14" fill="#ffe600"/>`,
+  },
+  {
+    id: 'mancala', name: 'Mancala', players: 2, turns: true, color: '#9df08b',
+    help: [
+      "Finish with more stones in your store. Red's is on the right, yellow's on the left.",
+      "Tap one of your pits. Its stones drop one by one into the pits that follow.",
+      "End in your store to go again. End in your own empty pit to take the stones across from it.",
+    ],
+    art: `<rect x="4" y="22" width="92" height="56" rx="16" fill="#d99a5b"/><circle cx="26" cy="50" r="15" fill="#8d5a2b"/><circle cx="66" cy="50" r="19" fill="#8d5a2b"/><circle cx="22" cy="48" r="5" fill="#ffe600"/><circle cx="31" cy="54" r="5" fill="#ff3b57"/><circle cx="60" cy="44" r="6" fill="#8ee3ff"/><circle cx="73" cy="46" r="6" fill="#ff3b57"/><circle cx="66" cy="58" r="6" fill="#fff"/>`,
+  },
+  {
+    id: 'nine-mens-morris', name: "Nine Men's Morris", players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Leave the other player with two pieces, or no move.",
+      "Take turns placing nine pieces, then slide them along the lines. With three left, yours can jump anywhere.",
+      "Get three in a line to take one of theirs.",
+    ],
+    art: `<rect x="10" y="10" width="80" height="80" fill="#ffe2b8"/><rect x="30" y="30" width="40" height="40" fill="#ffe2b8"/><path class="l" stroke="#111" d="M50 10V30M50 70V90M10 50H30M70 50H90"/><circle cx="10" cy="10" r="10" fill="#ff3b57"/><circle cx="50" cy="10" r="10" fill="#ff3b57"/><circle cx="90" cy="10" r="10" fill="#ff3b57"/><circle cx="70" cy="70" r="10" fill="#ffe600"/><circle cx="30" cy="50" r="10" fill="#ffe600"/>`,
+  },
+  {
+    id: 'backgammon', name: 'Backgammon', players: 2, turns: true, color: '#ffb35c',
+    help: [
+      "Race all 15 pieces to your home corner on the right, then off the board.",
+      "Tap a ringed piece, then a green point. Each die is one move, and doubles count four times.",
+      "Land on a lone piece to send it back to the start. Two or more together are safe.",
+    ],
+    art: `<path fill="#fff" d="M4 6H36L20 62Z"/><path fill="#8b5cf6" d="M36 6H68L52 62Z"/><path fill="#fff" d="M68 6H98L83 62Z"/><circle cx="20" cy="19" r="13" fill="#ff3b57"/><circle cx="20" cy="42" r="13" fill="#ff3b57"/><circle cx="83" cy="19" r="13" fill="#ffe600"/><rect x="50" y="60" width="34" height="34" rx="6" fill="#fff"/><circle cx="59" cy="69" r="5" fill="#111" style="stroke-width:0"/><circle cx="75" cy="85" r="5" fill="#111" style="stroke-width:0"/><circle cx="67" cy="77" r="5" fill="#111" style="stroke-width:0"/>`,
+  },
+  {
+    id: 'sea-battle', name: 'Sea Battle', players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Sink all five of their ships.",
+      "Hide your fleet in secret, then pass the phone over. After that, tap the sea on your side to fire at theirs.",
+      "A hit gets you another shot.",
+    ],
+    art: `<path fill="#fff" d="M8 54H92L78 80H22Z"/><rect x="34" y="34" width="32" height="20" fill="#ff3b57"/><path class="l" stroke="#111" d="M50 34V12"/><path fill="#ffe600" d="M50 10L72 18L50 26Z"/><path class="l" stroke="#24a8ff" d="M4 88Q16 78 28 88T52 88T76 88T98 88"/>`,
+  },
+  {
+    id: 'hangman', name: 'Hangman', players: 2, turns: true, color: '#ff9ec4',
+    help: [
+      "Finish the hidden word to win the round. First to 3 rounds wins.",
+      "Tap a letter. If it's in the word, you go again.",
+      "A wrong letter adds to your own drawing. Six wrong and you lose the round.",
+    ],
+    art: `<path class="l" stroke="#111" d="M12 92H56M24 92V10H66V22"/><circle cx="66" cy="34" r="12" fill="#ff3b57"/><path class="l" stroke="#111" d="M66 46V70M66 52L52 62M66 52L80 62M66 70L54 88M66 70L78 88"/>`,
+  },
+  {
+    id: 'dominoes', name: 'Dominoes', players: 2, turns: true, color: '#8ee3ff',
+    help: [
+      "Be the first to play all your tiles.",
+      "Tap a tile that matches either end of the line. The ends are green.",
+      "If you can't go, draw until you can. Pass the phone so hands stay secret.",
+    ],
+    art: `<rect x="10" y="26" width="38" height="66" rx="6" fill="#fff"/><path class="l" stroke="#111" d="M14 59H44"/><circle cx="20" cy="36" r="5" fill="#111" style="stroke-width:0"/><circle cx="38" cy="49" r="5" fill="#111" style="stroke-width:0"/><circle cx="29" cy="75" r="5" fill="#111" style="stroke-width:0"/><rect x="54" y="8" width="38" height="66" rx="6" fill="#ffe600"/><path class="l" stroke="#111" d="M58 41H88"/><circle cx="64" cy="18" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="18" r="5" fill="#111" style="stroke-width:0"/><circle cx="64" cy="31" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="31" r="5" fill="#111" style="stroke-width:0"/><circle cx="64" cy="51" r="5" fill="#111" style="stroke-width:0"/><circle cx="73" cy="57" r="5" fill="#111" style="stroke-width:0"/><circle cx="82" cy="64" r="5" fill="#111" style="stroke-width:0"/>`,
+  },
+  {
     id: 'snake', name: 'Snake', players: 1, color: '#c9a7ff',
     help: [
       "Eat the red dots to grow and score.",
@@ -145,15 +208,6 @@ export const games = [
     art: '<path class="l" stroke="#111" d="M50 14V88M13 51H87M24 25L76 77M76 25L24 77"/><circle cx="50" cy="51" r="25" fill="#ff3b57"/><circle cx="42" cy="43" r="6" fill="#fff"/>',
   },
   {
-    id: 'brick-breaker', name: 'Brick Breaker', players: 1, color: '#9df08b',
-    help: [
-      "Break every brick to reach the next wall.",
-      "Drag to move the paddle. Let go to launch the ball.",
-      "Bricks with a white outline take two hits. You have 3 lives.",
-    ],
-    art: '<rect x="6" y="8" width="42" height="16" fill="#ff3b57"/><rect x="52" y="8" width="42" height="16" fill="#ffe600"/><rect x="6" y="28" width="42" height="16" fill="#24a8ff"/><circle cx="66" cy="55" r="9" fill="#fff"/><rect x="26" y="78" width="50" height="14" fill="#ffb35c"/>',
-  },
-  {
     id: 'klondike', name: 'Klondike', players: 1, timed: true, color: '#ffb35c',
     help: [
       "Move every card to the four piles at the top left, from ace to king by suit.",
@@ -170,15 +224,6 @@ export const games = [
       "Turn on Notes to pencil in guesses. Numbers that clash turn red.",
     ],
     art: `<rect x="6" y="6" width="88" height="88" fill="#fff"/><rect x="35" y="35" width="30" height="30" fill="#ffe600"/><path class="l" stroke="#111" style="stroke-width:4" d="M35 6V94M65 6V94M6 35H94M6 65H94"/><text class="s" x="21" y="30">5</text><text class="s" x="50" y="59">9</text><text class="s" x="80" y="88">2</text>`,
-  },
-  {
-    id: 'bubble-shooter', name: 'Bubbles', players: 1, color: '#c9a7ff',
-    help: [
-      "Clear all the bubbles before they reach the dashed line.",
-      "Drag to aim and let go to fire. Match three or more to pop them.",
-      "Let go down by the shooter to swap bubbles. After 5 misses, a new row drops in.",
-    ],
-    art: '<circle cx="18" cy="20" r="15" fill="#ff3b57"/><circle cx="50" cy="20" r="15" fill="#ffe600"/><circle cx="82" cy="20" r="15" fill="#24a8ff"/><circle cx="34" cy="48" r="15" fill="#9df08b"/><circle cx="66" cy="48" r="15" fill="#ff3b57"/><circle cx="50" cy="86" r="13" fill="#ff3b57"/>',
   },
   {
     id: 'freecell', name: 'FreeCell', players: 1, timed: true, color: '#8ee3ff',

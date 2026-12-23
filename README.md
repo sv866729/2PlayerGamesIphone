@@ -11,7 +11,6 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Air Hockey | 2 | One player at each end of the phone, one finger each. First to 7. |
 | Four in a Row | 2 | Slide to pick a column, let go to drop. |
 | Tic-Tac-Toe | 2 | First to win 3 rounds. |
-| Paddle Duel | 2 | Slide your paddle to return the ball. First to 7. |
 | Dots and Boxes | 2 | Tap to draw a line. Close a box to claim it and go again. |
 | Checkers | 2 | Tap a piece, then a square. Jumps are compulsory. |
 | Reversi | 2 | Trap the other colour between yours to flip it. |
@@ -20,13 +19,19 @@ Open the site in Safari on an iPhone, tap **Share**, then **Add to Home Screen**
 | Chess | 2 | All the rules, including castling, en passant and promotion. |
 | Table Soccer | 2 | Slide to move all your players at once. First to 5. |
 | Mini Golf | 2 | Pull back and let go to putt. Fewest strokes over 6 holes. |
+| Ultimate Tic-Tac-Toe | 2 | Nine boards in one. Your square picks their next board. |
+| Five in a Row | 2 | Slide to aim, let go to place. Also known as Gomoku. |
+| Mancala | 2 | Sow stones around the board. End in your store to go again. |
+| Nine Men's Morris | 2 | Make lines of three to take pieces. |
+| Backgammon | 2 | Race your pieces home. The dice roll themselves. |
+| Sea Battle | 2 | Hide your ships, then hunt theirs. |
+| Hangman | 2 | Share a hidden word and take turns guessing. |
+| Dominoes | 2 | Match the ends of the line. Hands stay secret. |
 | Snake | 1 | Swipe anywhere to turn. |
 | 2048 | 1 | Swipe to slide and merge tiles. |
 | Mine Finder | 1 | Clear the board without digging up a mine. Hold a square to flag it. |
-| Brick Breaker | 1 | Slide the paddle and clear each wall. 3 lives. |
 | Klondike | 1 | Classic solitaire, one card at a time. Drag cards or tap to send them. |
 | Sudoku | 1 | A new puzzle every time, with notes and undo. |
-| Bubbles | 1 | Aim and fire to match three. Let go by the shooter to swap. |
 | FreeCell | 1 | Solitaire with every card face up. |
 
 Best scores and times are saved on the phone.
@@ -59,7 +64,7 @@ games/<id>.js           one file per game
 2. Create `games/<id>.js`, which exports one function:
 
 ```js
-export default function create({ canvas, tone, signal, first, setScore, finish }) {
+export default function create({ canvas, tone, cheer, signal, first, setScore, finish }) {
   // Listen for touches on `canvas`; pass { signal } so listeners are removed on exit.
   return {
     resize(width, height) {}, // called before the first update and whenever the size changes
@@ -69,7 +74,7 @@ export default function create({ canvas, tone, signal, first, setScore, finish }
 }
 ```
 
-- `tone(from, to, seconds, volume)` plays a sound.
+- `tone(from, to, seconds, volume)` plays a sound, and `cheer()` the winning jingle.
 - `setScore(n)` updates the score bar (single player).
 - `finish({ score, title })` ends a single-player game; higher scores are better.
 - `finish({ winner, score: [a, b] })` ends a two-player game. Player 0 (red) is at the bottom of the phone, player 1 (yellow) at the top. Use `winner: null` for a draw. Without `score`, the result shows games won.

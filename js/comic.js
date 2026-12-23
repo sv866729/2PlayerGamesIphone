@@ -127,3 +127,42 @@ export function turnSigns(g, w, h, top, bottom, turn, labels) {
     g.restore();
   });
 }
+
+/** Where a board of square cells sits, centred, leaving room at the ends for signs. */
+export function fitBoard(w, h, cols, rows, { side = 14, ends = 92 } = {}) {
+  const cell = Math.min((w - side * 2) / cols, (h - ends * 2) / rows);
+  return { cell, left: (w - cell * cols) / 2, top: (h - cell * rows) / 2 };
+}
+
+/** Grid lines inside a board. */
+export function gridLines(g, left, top, cell, cols, rows, line = 2) {
+  g.strokeStyle = INK;
+  g.lineWidth = line;
+  g.beginPath();
+  for (let n = 1; n < cols; n++) {
+    g.moveTo(left + n * cell, top);
+    g.lineTo(left + n * cell, top + rows * cell);
+  }
+  for (let n = 1; n < rows; n++) {
+    g.moveTo(left, top + n * cell);
+    g.lineTo(left + cols * cell, top + n * cell);
+  }
+  g.stroke();
+}
+
+/** Turn the whole picture to face a player. Wrap in g.save() and g.restore(). */
+export function face(g, w, h, player) {
+  if (player !== 1) return;
+  g.translate(w, h);
+  g.rotate(Math.PI);
+}
+
+/** A full-screen cover for games with secrets, facing the player it is for. */
+export function curtain(g, w, h, player, lines) {
+  g.save();
+  face(g, w, h, player);
+  halftone(g, w, h, PLAYERS[player]);
+  burst(g, w / 2, h * 0.36, 130, player ? 'YELLOW' : 'RED', { fill: BLUE });
+  lines.forEach((line, i) => text(g, line, w / 2, h * 0.62 + i * 40, i ? 24 : 32, i ? {} : { fill: WHITE, outline: 8 }));
+  g.restore();
+}

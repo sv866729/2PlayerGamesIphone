@@ -2,7 +2,7 @@
 // Games only simulate and draw; see README.md for the contract.
 import { games, gameFile } from './games.js';
 import { load, save } from './store.js';
-import { tone, soundOn, toggleSound } from './sound.js';
+import { tone, cheer, soundOn, toggleSound } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 const home = $('home'), play = $('play'), stage = $('stage'), overlay = $('overlay'), notice = $('notice');
@@ -96,6 +96,7 @@ function start(game, create, explain = false) {
     canvas,
     g,
     tone,
+    cheer,
     signal: abort.signal,
     first: series.first,
     setScore,

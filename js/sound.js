@@ -30,6 +30,11 @@ export function tone(from, to = from, seconds = 0.08, volume = 0.2, shape = 'tri
   osc.stop(start + seconds);
 }
 
+/** The winning jingle. */
+export function cheer() {
+  [523, 659, 784].forEach((f, i) => tone(f, f, 0.16, 0.2, 'triangle', i * 0.09));
+}
+
 export const soundOn = () => on;
 export function toggleSound() {
   on = !on;
