@@ -1,0 +1,170 @@
+:root {
+  --felt: #123f36;
+  --felt-deep: #0b2b25;
+  --chalk: #f3f8f4;
+  --chalk-dim: #a9c6bb;
+  --red: #f4503f;
+  --blue: #2b8be6;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --gap: 16px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--felt);
+  color: var(--chalk);
+  font: 600 17px/1.35 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; }
+
+/* Both screens fill the phone; on anything wider they stay phone-sized. */
+#home, #play {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--felt-deep);
+}
+.round svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Home ---------- */
+#home {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--top) + 20px) var(--gap) calc(var(--bottom) + 28px);
+}
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 32px; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { margin: 28px 0 10px; font-size: 20px; font-weight: 800; }
+
+#notice {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--felt-deep);
+  color: var(--chalk-dim);
+  font-size: 15px;
+}
+#notice b { color: var(--chalk); }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile {
+  position: relative;
+  height: 172px;
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: left;
+  transition: transform .12s;
+}
+.tile:active { transform: scale(.97); }
+/* An odd game out takes the whole row, so a section never ends in a hole. */
+.tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tile svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tile span { position: absolute; left: 16px; bottom: 12px; font-size: 21px; font-weight: 900; }
+
+/* ---------- Play ---------- */
+#play {
+  display: flex;
+  flex-direction: column;
+  padding: var(--top) 0 var(--bottom);
+  background: var(--felt-deep);
+}
+#stage { position: relative; flex: 1; min-height: 0; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 60px;
+  padding: 0 72px 0 var(--gap);
+  color: var(--chalk-dim);
+}
+#bar b { color: var(--chalk); font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.solo #pause { position: absolute; top: calc(var(--top) + 8px); right: var(--gap); background: var(--felt); }
+.versus #bar { display: none; }
+/* Head to head: pause sits on the halfway line, equally close to both players. */
+.versus #pause {
+  position: absolute;
+  left: 8px;
+  top: calc(var(--top) + (100% - var(--top) - var(--bottom)) / 2);
+  transform: translateY(-50%);
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(var(--top) + 20px) 28px calc(var(--bottom) + 20px);
+  background: rgb(6 26 22 / .84);
+  text-align: center;
+}
+#overlay h2 { margin: 0; font-size: 36px; font-weight: 900; line-height: 1.1; }
+#overlay p { margin: 0 0 8px; color: var(--chalk-dim); }
+#overlay button {
+  width: 100%;
+  max-width: 280px;
+  min-height: 54px;
+  border-radius: 27px;
+  background: var(--felt);
+  font-weight: 800;
+}
+#overlay button.main { background: var(--chalk); color: var(--felt-deep); }
+
+.side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.side.far { transform: rotate(180deg); }
+
+/* ---------- Landscape ---------- */
+#rotate { display: none; }
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  #rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: var(--felt);
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
